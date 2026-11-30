@@ -17,6 +17,3 @@ package-lock.json
 yarn.lock
 .DS_Store
 package.json
-# Data files (committed to data branch only by workflow)
-data/*
-!data/.gitkeep
