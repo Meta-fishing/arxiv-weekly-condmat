@@ -43,9 +43,9 @@ jobs:
         export OPENAI_API_KEY=${{ secrets.OPENAI_API_KEY }}
         export OPENAI_BASE_URL=${{ secrets.OPENAI_BASE_URL }}
         export TOKEN_GITHUB=${{ secrets.TOKEN_GITHUB }}
-        export LANGUAGE="${{ vars.LANGUAGE }}"
-        export CATEGORIES="${{ vars.CATEGORIES }}"
-        export MODEL_NAME="${{ vars.MODEL_NAME }}"
+        export LANGUAGE="${{ vars.LANGUAGE || 'Chinese' }}"
+        export CATEGORIES="${{ vars.CATEGORIES || 'cond-mat.str-el,cond-mat.quant-gas' }}"
+        export MODEL_NAME="${{ vars.MODEL_NAME || 'deepseek-chat' }}"
         
         # 使用Scrapy爬取
         # Use Scrapy to crawl
@@ -109,8 +109,8 @@ jobs:
         cd ai
         export OPENAI_API_KEY=${{ secrets.OPENAI_API_KEY }}
         export OPENAI_BASE_URL=${{ secrets.OPENAI_BASE_URL }}
-        export LANGUAGE="${{ vars.LANGUAGE }}"
-        export MODEL_NAME="${{ vars.MODEL_NAME }}"
+        export LANGUAGE="${{ vars.LANGUAGE || 'Chinese' }}"
+        export MODEL_NAME="${{ vars.MODEL_NAME || 'deepseek-chat' }}"
         
         python enhance.py --data ../data/${today}.jsonl
         
@@ -129,7 +129,7 @@ jobs:
         echo "转换为Markdown格式... / Converting to Markdown format..."
         
         # 设置环境变量 / Set environment variables
-        export LANGUAGE="${{ vars.LANGUAGE }}"
+        export LANGUAGE="${{ vars.LANGUAGE || 'Chinese' }}"
         
         cd to_md
         
