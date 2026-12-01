@@ -152,6 +152,22 @@ jobs:
         fi
         echo "Markdown转换完成 / Markdown conversion completed"
         
+    - name: Generate weekly topic digests
+      if: steps.dedup_check.outputs.has_new_content == 'true'
+      run: |
+        source .venv/bin/activate
+        today=${{ steps.crawl_step.outputs.crawl_date }}
+        echo "开始生成各方向周报... / Generating topic digests..."
+
+        cd ai
+        export OPENAI_API_KEY=${{ secrets.OPENAI_API_KEY }}
+        export OPENAI_BASE_URL=${{ secrets.OPENAI_BASE_URL }}
+        export LANGUAGE="${{ vars.LANGUAGE || 'Chinese' }}"
+        export MODEL_NAME="${{ vars.MODEL_NAME || 'deepseek-chat' }}"
+
+        # 周报是增值功能：生成失败不应中断数据发布 / Digest is additive: failure must not block publishing
+        python weekly_digest.py --data ../data/${today}_AI_enhanced_${LANGUAGE}.jsonl || echo "⚠️ 周报生成失败（不影响数据发布）/ Digest generation failed (non-fatal)"
+
     - name: Update file list
       if: steps.dedup_check.outputs.has_new_content == 'true'
       run: |

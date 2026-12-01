@@ -818,6 +818,78 @@ function toggleRangeMode() {
   }
 }
 
+// 周报总结板块：按日期加载各方向 AI 周报（digest json 不存在时隐藏整个板块）
+async function loadWeeklyDigest(date) {
+  const section = document.getElementById('weeklyDigest');
+  if (!section) return;
+  try {
+    const url = DATA_CONFIG.getDataUrl(`data/${date}_digest_zh.json`);
+    const response = await fetch(url);
+    if (!response.ok) {
+      section.style.display = 'none';
+      section.innerHTML = '';
+      return;
+    }
+    const digest = await response.json();
+    renderWeeklyDigest(digest);
+  } catch (error) {
+    console.warn('周报加载失败（隐藏板块）:', error);
+    section.style.display = 'none';
+    section.innerHTML = '';
+  }
+}
+
+function renderWeeklyDigest(digest) {
+  const section = document.getElementById('weeklyDigest');
+  if (!digest || !Array.isArray(digest.topics) || digest.topics.length === 0) {
+    section.style.display = 'none';
+    section.innerHTML = '';
+    return;
+  }
+
+  const escapeHtml = (s) => String(s ?? '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+  const topicCards = digest.topics.map(topic => {
+    const highlights = (topic.highlights || []).map(h => {
+      const paper = paperData ? findPaperById(h.id) : null;
+      const link = paper ? (paper.abs || paper.pdf || '#') : `https://arxiv.org/abs/${encodeURIComponent(h.id)}`;
+      return `
+        <li class="digest-highlight">
+          <a class="digest-highlight-title" href="${escapeHtml(link)}" target="_blank" rel="noopener">${escapeHtml(h.title)}</a>
+          <span class="digest-highlight-comment">${escapeHtml(h.comment)}</span>
+        </li>`;
+    }).join('');
+
+    return `
+      <article class="digest-card" data-topic="${escapeHtml(topic.id)}">
+        <header class="digest-card-header">
+          <h3 class="digest-card-title">${escapeHtml(topic.title)}</h3>
+          <span class="digest-card-count">${topic.paper_count} 篇相关论文</span>
+        </header>
+        <p class="digest-overview">${escapeHtml(topic.overview)}</p>
+        ${highlights ? `<ul class="digest-highlights">${highlights}</ul>` : ''}
+        <p class="digest-trend"><strong>趋势观察：</strong>${escapeHtml(topic.trend)}</p>
+      </article>`;
+  }).join('');
+
+  section.innerHTML = `
+    <div class="digest-wrapper">
+      <h2 class="digest-heading">📋 本周方向周报 · ${escapeHtml(digest.date || currentDate)}</h2>
+      <div class="digest-grid">${topicCards}</div>
+    </div>`;
+  section.style.display = 'block';
+}
+
+function findPaperById(id) {
+  for (const cat of Object.keys(paperData || {})) {
+    const found = (paperData[cat] || []).find(p => p.id === id);
+    if (found) return found;
+  }
+  return null;
+}
+
 async function loadPapersByDate(date) {
   currentDate = date;
   document.getElementById('currentDate').textContent = formatDate(date);
@@ -829,7 +901,11 @@ async function loadPapersByDate(date) {
   
   // 不再重置激活的关键词和作者
   // 而是保持当前选择状态
-  
+
+  // 切换日期时先隐藏上周的周报板块，加载成功后再显示
+  const digestSectionEl = document.getElementById('weeklyDigest');
+  if (digestSectionEl) { digestSectionEl.style.display = 'none'; digestSectionEl.innerHTML = ''; }
+
   const container = document.getElementById('paperContainer');
   container.innerHTML = `
     <div class="loading-container">
@@ -896,6 +972,7 @@ async function loadPapersByDate(date) {
     }
 
     renderPapers();
+    loadWeeklyDigest(date);
   } catch (error) {
     console.error('加载论文数据失败:', error);
     container.innerHTML = `
