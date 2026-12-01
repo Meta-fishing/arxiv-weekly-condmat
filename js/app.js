@@ -19,6 +19,18 @@ let textSearchQuery = ''; // 实时文本搜索查询
 let previousActiveKeywords = null; // 文本搜索激活时，暂存之前的关键词激活集合
 let previousActiveAuthors = null; // 文本搜索激活时，暂存之前的作者激活集合
 
+// 站点默认关注方向（用户未在 Settings 设置自己的关键词时生效）：
+// 铜氧化物超导 / 强关联数值计算方法 / cavity QED 与光-物质相互作用
+// 注意：匹配对象是论文的英文标题和摘要，因此关键词必须是英文
+const DEFAULT_KEYWORDS = [
+  'cuprate', 'copper oxide',
+  'DMRG', 'density matrix renormalization', 'tensor network',
+  'quantum Monte Carlo', 'exact diagonalization', 'DMFT', 'dynamical mean-field',
+  'quantum many-body scar',
+  'cavity QED', 'cavity-QED', 'cavity quantum electrodynamics', 'cavity',
+  'photon-dressed', 'light-induced'
+];
+
 // 加载用户的关键词设置
 function loadUserKeywords() {
   const savedKeywords = localStorage.getItem('preferredKeywords');
@@ -29,12 +41,13 @@ function loadUserKeywords() {
       activeKeywords = [...userKeywords];
     } catch (error) {
       console.error('解析关键词失败:', error);
-      userKeywords = [];
-      activeKeywords = [];
+      userKeywords = [...DEFAULT_KEYWORDS];
+      activeKeywords = [...DEFAULT_KEYWORDS];
     }
   } else {
-    userKeywords = [];
-    activeKeywords = [];
+    // 用户未设置时使用站点默认关注方向（不写入 localStorage，便于后续更新默认值）
+    userKeywords = [...DEFAULT_KEYWORDS];
+    activeKeywords = [...DEFAULT_KEYWORDS];
   }
   
   // renderKeywordTags();

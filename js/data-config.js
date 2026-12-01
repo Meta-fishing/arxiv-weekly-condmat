@@ -27,11 +27,14 @@ const DATA_CONFIG = {
     dataBranch: 'data',
 
     /**
-     * Get the base URL for raw GitHub content from data branch
-     * @returns {string} Base URL for raw GitHub content
+     * Get the base URL for data files from the data branch
+     * Uses jsDelivr CDN (fast in China); raw.githubusercontent.com is very slow there.
+     * jsDelivr caches branch files for up to 12h, so the workflow purges the
+     * file-list cache after each weekly push.
+     * @returns {string} Base URL for data files
      */
     getDataBaseUrl: function() {
-        return `https://raw.githubusercontent.com/${this.repoOwner}/${this.repoName}/${this.dataBranch}`;
+        return `https://cdn.jsdelivr.net/gh/${this.repoOwner}/${this.repoName}@${this.dataBranch}`;
     },
 
     /**

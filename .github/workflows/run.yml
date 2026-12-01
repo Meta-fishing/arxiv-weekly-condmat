@@ -373,3 +373,15 @@ jobs:
             fi
           fi
         done
+
+    - name: Purge jsDelivr cache
+      if: steps.dedup_check.outputs.has_new_content == 'true'
+      run: |
+        # jsDelivr 对分支文件的缓存最长可达 12 小时，推送数据后主动刷新缓存，
+        # 确保网站立即看到本期数据（前端通过 jsDelivr CDN 读取 data 分支）
+        REPO_OWNER="${{ github.repository_owner }}"
+        REPO_NAME="${{ github.event.repository.name }}"
+        echo "Purging jsDelivr cache for file-list.txt..."
+        curl -s "https://purge.jsdelivr.net/gh/${REPO_OWNER}/${REPO_NAME}@data/assets/file-list.txt" || true
+        curl -s "https://purge.jsdelivr.net/gh/${REPO_OWNER}/${REPO_NAME}@data/assets/file-list.txt" || true
+        echo "jsDelivr cache purge finished"
