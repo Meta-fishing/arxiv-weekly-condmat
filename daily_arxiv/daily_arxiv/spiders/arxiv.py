@@ -1,6 +1,8 @@
-import scrapy
 import os
 import re
+
+import scrapy
+import arxiv
 
 
 class ArxivSpider(scrapy.Spider):
@@ -14,9 +16,14 @@ class ArxivSpider(scrapy.Spider):
             f"https://arxiv.org/list/{cat}/recent?show=2000" for cat in self.target_categories
         ]  # 起始URL（/recent 页面覆盖最近5个工作日的论文，适合每周抓取一次；
         # ?show=2000 一次性展示全部条目，避免分页遗漏）
+        self._listings_done = 0
+        self._pending = {}  # arxiv_id -> categories（在 listing 页解析阶段收集）
 
     name = "arxiv"  # 爬虫名称
     allowed_domains = ["arxiv.org"]  # 允许爬取的域名
+
+    # 每个批次最多查询多少个 ID（arXiv API 的 id_list 一次请求不宜过长）
+    ID_CHUNK_SIZE = 100
 
     def parse(self, response):
         # 提取页面顶部锚点（含标签文本）
@@ -73,17 +80,58 @@ class ArxivSpider(scrapy.Spider):
                 # 检查论文分类是否与目标分类有交集
                 paper_categories = set(categories_in_paper)
                 if paper_categories.intersection(self.target_categories):
-                    yield {
-                        "id": arxiv_id,
-                        "categories": list(paper_categories),  # 添加分类信息用于调试
-                    }
+                    self._pending[arxiv_id] = list(paper_categories)
                     self.logger.info(f"Found paper {arxiv_id} with categories {paper_categories}")
                 else:
                     self.logger.debug(f"Skipped paper {arxiv_id} with categories {paper_categories} (not in target {self.target_categories})")
             else:
-                # 如果无法获取分类信息，记录警告但仍然返回论文（保持向后兼容）
+                # 如果无法获取分类信息，记录警告但仍然收录（保持向后兼容）
                 self.logger.warning(f"Could not extract categories for {arxiv_id}, including anyway")
-                yield {
-                    "id": arxiv_id,
-                    "categories": [],
-                }
+                self._pending[arxiv_id] = []
+
+        # 所有分类的 listing 页都解析完后，一次性批量获取元数据
+        # （批量查询只消耗 2~3 次 API 调用，避免逐篇请求被 arXiv 限流/封禁）
+        self._listings_done += 1
+        if self._listings_done == len(self.start_urls):
+            yield from self._enrich_all()
+
+    def _enrich_all(self):
+        ids = list(self._pending)
+        if not ids:
+            self.logger.error("No papers matched in listings; skipping API enrichment")
+            return
+
+        client = arxiv.Client(
+            page_size=200,
+            delay_seconds=3,
+            num_retries=5,
+        )
+        fetched = {}
+        for i in range(0, len(ids), self.ID_CHUNK_SIZE):
+            chunk = ids[i:i + self.ID_CHUNK_SIZE]
+            search = arxiv.Search(id_list=chunk)
+            try:
+                for paper in client.results(search):
+                    fetched[paper.get_short_id().split("v")[0]] = paper
+            except Exception as e:
+                self.logger.error(f"arXiv API batch query failed for chunk {i // self.ID_CHUNK_SIZE + 1}: {e}")
+
+        self.logger.info(f"arXiv API returned {len(fetched)} / {len(ids)} papers")
+        if not fetched:
+            self.logger.error(
+                "arXiv API returned zero papers (possible API outage or IP block). "
+                "The workflow will fail on the empty-data check."
+            )
+            return
+
+        for arxiv_id, paper in fetched.items():
+            yield {
+                "id": arxiv_id,
+                "pdf": f"https://arxiv.org/pdf/{arxiv_id}",
+                "abs": f"https://arxiv.org/abs/{arxiv_id}",
+                "authors": [a.name for a in paper.authors],
+                "title": paper.title,
+                "categories": paper.categories,
+                "comment": paper.comment,
+                "summary": paper.summary,
+            }

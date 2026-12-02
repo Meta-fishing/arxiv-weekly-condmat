@@ -56,6 +56,14 @@ jobs:
             echo "爬取失败，未生成数据文件 / Crawling failed, no data file generated"
             exit 1
         fi
+
+        #  loud failure on empty crawl（空文件 = arXiv API 故障或被限流，不能静默跳过）
+        paper_count=$(wc -l < "../data/${today}.jsonl" | tr -d ' ')
+        if [ "$paper_count" -eq 0 ]; then
+            echo "❌ 爬取结果为空（0 篇论文）：arXiv API 可能故障或封禁了 runner IP / Empty crawl result (0 papers): arXiv API may be down or blocking the runner IP"
+            exit 1
+        fi
+        echo "✅ 爬取到 ${paper_count} 篇论文 / Crawled ${paper_count} papers"
         
         echo "crawl_date=$today" >> $GITHUB_OUTPUT
         echo "爬取完成 / Crawling completed"
