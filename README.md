@@ -1,145 +1,78 @@
-# 🚀 daily-arXiv-ai-enhanced
+# 📰 arXiv Weekly CondMat
 
 > [!CAUTION]
 > 若您所在法域对学术数据有审查要求，谨慎运行本代码；任何二次分发版本必须履行合规审查（包括但不限于原始论文合规性、AI合规性）义务，否则一切法律后果由下游自行承担。
 
 > [!CAUTION]
-> If your jurisdiction has censorship requirements for academic data, run this code with caution; any secondary distribution version must remove the entrance accessible to China and fulfill the content review obligations, otherwise all legal consequences will be borne by the downstream.
+> If your jurisdiction has censorship requirements for academic data, run this code with caution; any secondary distribution version must fulfill the content review obligations, otherwise all legal consequences will be borne by the downstream.
 
+每周自动抓取 **cond-mat.str-el（强关联电子系统）** 与 **cond-mat.quant-gas（量子气体）** 两个方向的 arXiv 新论文（最近 5 个工作日），用 **DeepSeek** 生成中文 AI 摘要与方向周报，并通过 GitHub Pages 发布成免维护的论文追踪网站。
 
-This innovative tool transforms how you stay updated with arXiv papers by combining automated crawling with AI-powered summarization.
+👉 **[立即访问](https://meta-fishing.github.io/arxiv-weekly-condmat/)** — 无需安装，打开即用。
 
+## ✨ 现有功能
 
-## ✨ Key Features
+**📚 每周自动抓取**
+- GitHub Actions 定时运行（每周五 17:30 UTC），抓取两个分类最近 5 个工作日的全部论文（含交叉分类，一次抓取约 200 篇）
+- 批量 arXiv API 元数据查询（2~3 次调用替代逐篇 200+ 次请求），爬取阶段仅需几分钟
+- 数据存于独立 `data` 分支，网站通过 jsDelivr CDN 读取，国内访问友好；推送后自动刷新 CDN 缓存
 
-🎯 **Zero Infrastructure Required**
-- Leverages GitHub Actions and Pages - no server needed
-- Completely free to deploy and use
+**🤖 AI 中文摘要（Smart AI Summarization）**
+- 每篇论文由 DeepSeek 生成结构化中文解读：一句话总结（tldr）、研究动机、方法、结果、结论
+- 成本低：每周约 200 篇，仅需几元人民币
+- 可选访问密码保护（未设置时公开访问）
 
-🤖 **Smart AI Summarization**
-- Daily paper crawling with DeepSeek-powered summaries
-- Cost-effective: Only ~0.2 CNY per day
+**📋 方向周报（Weekly Digest）**
+- 每周为三个重点方向各生成一份中文周报：**铜氧化物超导**、**强关联数值计算**（DMRG / 张量网络 / QMC / 精确对角化 / DMFT 等）、**cavity-QED 与光-物质相互作用**
+- 每份周报包含：本周概述（200–300 字）、2–5 篇重点论文及一句话点评（可点击跳转 arXiv）、趋势观察
+- 某方向本周无论文时自动跳过
 
-💫 **Smart Reading Experience**
-- Personalized paper highlighting based on your interests
-- Cross-device compatibility (desktop & mobile)
-- Local preference storage for privacy
-- Flexible date range filtering
+**🔍 智能阅读体验**
+- 默认高亮三个重点方向的相关论文（关键词可在 Settings 中自定义）
+- 关键词 / 作者 / 标题摘要全文搜索、分类筛选、单日期与日期范围切换
+- 桌面端与移动端自适应，偏好设置保存在本地浏览器，不上传任何数据
 
-🧩 **SKILL System**
-- Plug-and-play skill modules for customizing paper filtering
+**🛡️ 健壮性**
+- 爬取结果为空（arXiv API 故障/限流）时显式失败并提示，不再静默跳过
+- AI 增强或周报生成失败不影响论文数据发布
 
-⚙️ **Easy Preference Export & Integration**
-- One-click copy in Settings to export your keywords and authors configuration
-- Seamlessly combine exported preferences with SKILL for reproducible and shareable setups
+## 🚀 使用方法
 
-👉 **[Try it now!](https://meta-fishing.github.io/arxiv-weekly-condmat/)** - No installation required
-
-
-
-https://github.com/user-attachments/assets/b25712a4-fb8d-484f-863d-e8da6922f9d7
-
-
-
-
-# How to use
-This repo will **weekly** crawl arXiv papers about **cond-mat.str-el (强关联电子系统 / Strongly Correlated Electrons) and cond-mat.quant-gas (量子气体 / Quantum Gases)** (papers from the last 5 working days via the `/recent` listing), and use **DeepSeek** to summarize the papers in **Chinese**.
-If you wish to crawl other arXiv categories, use other LLMs, or other languages, please follow the instructions.
-Otherwise, you can directly use this repo in https://meta-fishing.github.io/arxiv-weekly-condmat/.
+直接阅读：打开 https://meta-fishing.github.io/arxiv-weekly-condmat/ ，右上角选择日期即可浏览各期论文与周报。
 
 <details>
-   <summary> If you want to customize categories, LLMs, or languages, click here.  </summary>
+<summary>如果你想自己部署（修改分类 / 换模型 / 换语言），点这里</summary>
 
-## Instructions
-1. Fork this repo to your own account.
-2. Go to: your-own-repo -> Settings -> Secrets and variables -> Actions
-3. Go to Secrets. Secrets are encrypted and used for sensitive data
-4. Create two repository secrets named `OPENAI_API_KEY` and `OPENAI_BASE_URL`, and input corresponding values.
-5. [Optional] Set a password in `secrets.ACCESS_PASSWORD` if you do not wish others to access your page. (see https://github.com/dw-dengwei/daily-arXiv-ai-enhanced/pull/64)
-6. Go to Variables. Variables are shown as plain text and are used for non-sensitive data
-7. Create the following repository variables:
-   1. `CATEGORIES`: separate the categories with ",", such as "cond-mat.str-el, cond-mat.quant-gas"
-   2. `LANGUAGE`: such as "Chinese" or "English"
-   3. `MODEL_NAME`: such as "deepseek-chat"
-   4. `EMAIL`: your email for push to GitHub
-   5. `NAME`: your name for push to GitHub
-8. Go to your-own-repo -> Actions -> arXiv-daily-ai-enhanced
-9. You can manually click **Run workflow** to test if it works well (it may take about one hour). By default, this action will automatically run every day. You can modify it in `.github/workflows/run.yml`
-10. Set up GitHub pages: Go to your own repo -> Settings -> Pages. In `Build and deployment`, set `Source="Deploy from a branch"`, `Branch="main", "/(root)"`. Wait for a few minutes, go to https://\<username\>.github.io/daily-arXiv-ai-enhanced/. Please see this [issue](https://github.com/dw-dengwei/daily-arXiv-ai-enhanced/issues/14) for more precise instructions.
+1. Fork 本仓库到自己的账号。
+2. 进入 **Settings → Secrets and variables → Actions**。
+3. 在 **Secrets** 中新建：
+   - `OPENAI_API_KEY`：你的 API Key（如 DeepSeek Key）
+   - `OPENAI_BASE_URL`：与 Key 对应的服务地址（如 `https://api.deepseek.com/v1`）
+   - `ACCESS_PASSWORD`（可选）：设置后网站需要密码访问
+4. 在 **Variables** 中新建：
+   - `CATEGORIES`：抓取的 arXiv 分类，逗号分隔，如 `cond-mat.str-el,cond-mat.quant-gas`
+   - `LANGUAGE`：输出语言，如 `Chinese`
+   - `MODEL_NAME`：模型名，如 `deepseek-chat`
+   - `EMAIL` / `NAME`：用于 workflow 提交代码的 git 身份
+5. 进入 **Settings → Actions → General**，把最下方 **Workflow permissions** 设为 **Read and write permissions** 并保存（否则 workflow 无法推送数据）。
+6. 进入 **Actions → arXiv-daily-ai-enhanced → Run workflow** 手动触发一次测试（全程约 15–40 分钟）。
+7. 部署网站：**Settings → Pages**，`Source` 选 **Deploy from a branch**，分支选 `main` / `/(root)`，保存后等待几分钟，访问 `https://<你的用户名>.github.io/<仓库名>/`。
+
+> 注意：`OPENAI_API_KEY` 与 `OPENAI_BASE_URL` 必须属于同一家服务商，且账户需要有余额，否则 AI 摘要步骤会失败。
 </details>
 
-# Contributors
-Thanks to the following special contributors for contributing code, discovering bugs, and sharing useful ideas for this project!!!
-If you find that I missed your contribution below, please feel free to contact me through email.
-<table>
-  <tbody>
-    <tr>
-      <td align="center" valign="top">
-        <a href="https://github.com/JianGuanTHU"><img src="https://avatars.githubusercontent.com/u/44895708?v=4" width="100px;" alt="JianGuanTHU"/><br /><sub><b>JianGuanTHU</b></sub></a><br />
-      </td>
-      <td align="center" valign="top">
-        <a href="https://github.com/Chi-hong22"><img src="https://avatars.githubusercontent.com/u/75403952?v=4" width="100px;" alt="Chi-hong22"/><br /><sub><b>Chi-hong22</b></sub></a><br />
-      </td>
-      <td align="center" valign="top">
-        <a href="https://github.com/chaozg"><img src="https://avatars.githubusercontent.com/u/69794131?v=4" width="100px;" alt="chaozg"/><br /><sub><b>chaozg</b></sub></a><br />
-      </td>
-      <td align="center" valign="top">
-        <a href="https://github.com/quantum-ctrl"><img src="https://avatars.githubusercontent.com/u/16505311?v=4" width="100px;" alt="quantum-ctrl"/><br /><sub><b>quantum-ctrl</b></sub></a><br />
-      </td>
-      <td align="center" valign="top">
-        <a href="https://github.com/Zhao2z"><img src="https://avatars.githubusercontent.com/u/141019403?v=4" width="100px;" alt="Zhao2z"/><br /><sub><b>Zhao2z</b></sub></a><br />
-      </td>
-      <td align="center" valign="top">
-        <a href="https://github.com/eclipse0922"><img src="https://avatars.githubusercontent.com/u/6214316?v=4" width="100px;" alt="eclipse0922"/><br /><sub><b>eclipse0922</b></sub></a><br />
-      </td>
-    </tr>
+## 🛠️ 维护日志
 
+本项目基于 [dw-dengwei/daily-arXiv-ai-enhanced](https://github.com/dw-dengwei/daily-arXiv-ai-enhanced) 二次开发。
 
-  </tbody>
-  <tbody>
-   <tr>
-      <td align="center" valign="top">
-        <a href="https://github.com/xuemian168"><img src="https://avatars.githubusercontent.com/u/38741078?v=4" width="100px;" alt="xuemian168"/><br /><sub><b>xuemian168</b></sub></a><br />
-      </td>
-      <td align="center" valign="top">
-        <a href="https://github.com/Lrrrr549"><img src="https://avatars.githubusercontent.com/u/71866027?v=4" width="100px;" alt="Lrrrr549"/><br /><sub><b>Lrrrr549</b></sub></a><br />
-      </td>
-      <td align="center" valign="top">
-        <a href="https://github.com/AinzRimuru"><img src="https://avatars.githubusercontent.com/u/59441476?v=4" width="100px;" alt="AinzRimuru"/><br /><sub><b>AinzRimuru</b></sub></a><br />
-      </td>
-      <td align="center" valign="top">
-        <a href="https://github.com/fengxueguiren"><img src="https://avatars.githubusercontent.com/u/153522370?v=4" width="100px;" alt="fengxueguiren"/><br /><sub><b>fengxueguiren</b></sub></a><br />
-      </td>
-      <td align="center" valign="top">
-        <a href="https://github.com/zerocpp"><img src="https://avatars.githubusercontent.com/u/2630297?v=4" width="100px;" alt="fengxueguiren"/><br /><sub><b>zerocpp</b></sub></a><br />
-      </td>
-   </tr>
-  </tbody>
-</table>
+| 日期 | 改动 |
+|---|---|
+| 2026-11-30 | 项目初始化：分类改为 cond-mat.str-el / cond-mat.quant-gas；日报改为周报（cron：每周五 17:30 UTC）；部署到 GitHub Pages |
+| 2026-12-01 | 修复 listing 解析：跳过 Replacement 子列表锚点、完整抓取交叉分类；改用 `/recent?show=2000` 一次拉全；数据经 jsDelivr CDN 分发并推送后自动刷新缓存；网站默认高亮铜氧化物超导 / 强关联数值计算 / cavity-QED 三方向论文 |
+| 2026-12-01 | 修复 AI 增强步骤因缺失 `runtime.py` / `content_filter.py` 导致的 `ModuleNotFoundError`（同步上游最新 `enhance.py`） |
+| 2026-12-01 | 新增**方向周报**功能：后端 `weekly_digest.py` 为三方向生成中文周报，workflow 自动执行，网站新增「本周方向周报」板块 |
+| 2026-12-02 | 修复 arXiv API 返回 403/429 时空爬取被误判为"无新内容"而静默跳过：元数据查询改为批量（2~3 次 API 调用替代逐篇 200+ 次）；爬取结果为空时 workflow 显式失败 |
 
-# Acknowledgement
-We sincerely thank the following individuals and organizations for their promotion and support!!!
-<table>
-  <tbody>
-    <tr>
-      <td align="center" valign="top">
-        <a href="https://x.com/GitHub_Daily/status/1930610556731318781"><img src="https://pbs.twimg.com/profile_images/1660876795347111937/EIo6fIr4_400x400.jpg" width="100px;" alt="Github_Daily"/><br /><sub><b>Github_Daily</b></sub></a><br />
-      </td>
-      <td align="center" valign="top">
-        <a href="https://x.com/aigclink/status/1930897858963853746"><img src="https://pbs.twimg.com/profile_images/1729450995850027008/gllXr6bh_400x400.jpg" width="100px;" alt="AIGCLINK"/><br /><sub><b>AIGCLINK</b></sub></a><br />
-      </td>
-      <td align="center" valign="top">
-        <a href="https://www.ruanyifeng.com/blog/2025/06/weekly-issue-353.html"><img src="https://avatars.githubusercontent.com/u/905434" width="100px;" alt="阮一峰的网络日志"/><br /><sub><b>阮一峰的网络日志 <br> 科技爱好者周刊 <br> （第 353 期）</b></sub></a><br />
-      </td>
-      <td align="center" valign="top">
-        <a href="https://hellogithub.com/periodical/volume/111"><img src="https://github.com/user-attachments/assets/eff6b6dd-0323-40c4-9db6-444a51bbc80a" width="100px;" alt="《HelloGitHub》第 111 期"/><br /><sub><b>《HelloGitHub》<br> 月刊第 111 期</b></sub></a><br />
-      </td>
-    </tr>
-  </tbody>
-</table>
-
-
-# Star history
+## Star History
 
 [![Stargazers over time](https://starchart.cc/Meta-fishing/arxiv-weekly-condmat.svg?variant=adaptive)](https://starchart.cc/Meta-fishing/arxiv-weekly-condmat)
-
