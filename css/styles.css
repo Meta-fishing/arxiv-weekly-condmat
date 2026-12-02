@@ -2490,3 +2490,48 @@ footer {
   font-size: 11.5px;
   white-space: nowrap;
 }
+
+/* ===== 三板块视图（周报 / 强关联电子系统 / 量子气体） ===== */
+.paper-container.sections-mode {
+  display: block;
+}
+
+.paper-section {
+  margin-top: 32px;
+}
+
+.paper-section:first-child {
+  margin-top: 0;
+}
+
+.paper-section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid rgba(99, 102, 241, 0.25);
+  color: var(--primary-color, #4f46e5);
+}
+
+.paper-section-meta {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary, #888);
+}
+
+.papers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 30px;
+  align-items: flex-start;
+}
+
+.papers-grid.list-view {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}

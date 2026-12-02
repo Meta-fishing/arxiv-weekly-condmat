@@ -1469,7 +1469,43 @@ function renderPapers() {
     return;
   }
   
+  // 三板块视图：全部分类时，每个分类渲染为一个独立板块（与周报板块并列：
+  // 周报 / 强关联电子系统 / 量子气体）。点击分类按钮仍可切换回单分类平铺视图。
+  const { sortedCategories } = getAllCategories(paperData);
+  if (currentCategory === 'all' && sortedCategories.length > 1) {
+    container.className = 'paper-container sections-mode';
+    sortedCategories.forEach(cat => {
+      const catPapers = filteredPapers.filter(p => primaryCategoryOf(p) === cat);
+      if (catPapers.length === 0) return;
+      const section = document.createElement('section');
+      section.className = 'paper-section';
+      const displayName = CATEGORY_SECTION_NAMES[cat] || cat;
+      section.innerHTML = `<h2 class="paper-section-title"><span class="paper-section-name">${displayName}</span><span class="paper-section-meta">${cat} · ${catPapers.length} 篇</span></h2>`;
+      const grid = document.createElement('div');
+      grid.className = `papers-grid ${currentView === 'list' ? 'list-view' : ''}`;
+      catPapers.forEach(p => grid.appendChild(buildPaperCard(p, filteredPapers.indexOf(p))));
+      section.appendChild(grid);
+      container.appendChild(section);
+    });
+    return;
+  }
+
   filteredPapers.forEach((paper, index) => {
+    container.appendChild(buildPaperCard(paper, index));
+  });
+}
+
+// 分类代码 → 板块显示名
+const CATEGORY_SECTION_NAMES = {
+  'cond-mat.str-el': '强关联电子系统',
+  'cond-mat.quant-gas': '量子气体',
+};
+
+function primaryCategoryOf(paper) {
+  return Array.isArray(paper.category) ? paper.category[0] : paper.category;
+}
+
+function buildPaperCard(paper, index) {
     const paperCard = document.createElement('div');
     // 添加匹配高亮类
     paperCard.className = `paper-card ${paper.isMatched ? 'matched-paper' : ''}`;
@@ -1556,9 +1592,8 @@ function renderPapers() {
       currentPaperIndex = index; // 记录当前点击的论文索引
       showPaperDetails(paper, index + 1);
     });
-    
-    container.appendChild(paperCard);
-  });
+
+    return paperCard;
 }
 
 function showPaperDetails(paper, paperIndex) {
