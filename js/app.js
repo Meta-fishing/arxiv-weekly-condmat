@@ -18,6 +18,8 @@ let currentFilteredPapers = []; // 当前过滤后的论文列表
 let textSearchQuery = ''; // 实时文本搜索查询
 let previousActiveKeywords = null; // 文本搜索激活时，暂存之前的关键词激活集合
 let previousActiveAuthors = null; // 文本搜索激活时，暂存之前的作者激活集合
+// 摘要语言模式：'zh' = AI 中文总结，'en' = 原始英文摘要
+let summaryLang = localStorage.getItem('summaryLang') || 'zh';
 
 // 站点默认关注方向（用户未在 Settings 设置自己的关键词时生效）：
 // 铜氧化物超导 / 强关联数值计算方法 / cavity QED 与光-物质相互作用
@@ -404,6 +406,12 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
+function updateLangToggleLabel(button) {
+  if (!button) return;
+  button.textContent = summaryLang === 'zh' ? '中' : 'EN';
+  button.classList.toggle('lang-en', summaryLang === 'en');
+}
+
 async function fetchGitHubStats() {
   try {
     const response = await fetch('https://api.github.com/repos/Meta-fishing/arxiv-weekly-condmat');
@@ -421,6 +429,18 @@ async function fetchGitHubStats() {
 }
 
 function initEventListeners() {
+  // 摘要语言切换
+  const langToggle = document.getElementById('langToggle');
+  if (langToggle) {
+    updateLangToggleLabel(langToggle);
+    langToggle.addEventListener('click', () => {
+      summaryLang = summaryLang === 'zh' ? 'en' : 'zh';
+      localStorage.setItem('summaryLang', summaryLang);
+      updateLangToggleLabel(langToggle);
+      renderPapers(); // 按新语言重新渲染论文列表
+    });
+  }
+
   // 日期选择器相关的事件监听
   const calendarButton = document.getElementById('calendarButton');
   calendarButton.addEventListener('click', (e) => {
@@ -862,6 +882,17 @@ function renderWeeklyDigest(digest) {
         </li>`;
     }).join('');
 
+    // 文献引用：编号列表，点击跳转 arXiv
+    const references = (topic.references || []).map((ref, i) => {
+      const authors = Array.isArray(ref.authors) ? ref.authors.join(', ') : (ref.authors || '');
+      const citation = authors ? `${authors}, “${ref.title}”` : `“${ref.title}”`;
+      return `
+        <li class="digest-reference">
+          <a href="${escapeHtml(ref.url || `https://arxiv.org/abs/${encodeURIComponent(ref.id)}`)}" target="_blank" rel="noopener">${escapeHtml(citation)}</a>
+          <span class="digest-ref-id">arXiv:${escapeHtml(ref.id)}</span>
+        </li>`;
+    }).join('');
+
     return `
       <article class="digest-card" data-topic="${escapeHtml(topic.id)}">
         <header class="digest-card-header">
@@ -871,6 +902,11 @@ function renderWeeklyDigest(digest) {
         <p class="digest-overview">${escapeHtml(topic.overview)}</p>
         ${highlights ? `<ul class="digest-highlights">${highlights}</ul>` : ''}
         <p class="digest-trend"><strong>趋势观察：</strong>${escapeHtml(topic.trend)}</p>
+        ${references ? `
+        <div class="digest-refs">
+          <h4 class="digest-refs-title">📖 参考文献</h4>
+          <ol class="digest-refs-list">${references}</ol>
+        </div>` : ''}
       </article>`;
   }).join('');
 
@@ -1013,6 +1049,7 @@ function parseJsonlData(jsonlText, date) {
         authors: Array.isArray(paper.authors) ? paper.authors.join(', ') : paper.authors,
         category: allCategories,
         summary: summary,
+        originalSummary: paper.summary || '', // 原始英文摘要（语言切换用）
         details: paper.summary || '',
         date: date,
         id: paper.id,
@@ -1456,13 +1493,18 @@ function renderPapers() {
       titleSummaryTerms.push(textSearchQuery.trim());
     }
 
-    // 高亮标题和摘要（关键词与文本搜索）
-    const highlightedTitle = titleSummaryTerms.length > 0 
-      ? highlightMatches(paper.title, titleSummaryTerms, 'keyword-highlight') 
-      : paper.title;
-    const highlightedSummary = titleSummaryTerms.length > 0 
-      ? highlightMatches(paper.summary, titleSummaryTerms, 'keyword-highlight') 
+    // 摘要语言：中文模式显示 AI 总结，英文模式显示原始摘要
+    const cardSummaryText = summaryLang === 'en'
+      ? (paper.originalSummary || paper.summary)
       : paper.summary;
+
+    // 高亮标题和摘要（关键词与文本搜索）
+    const highlightedTitle = titleSummaryTerms.length > 0
+      ? highlightMatches(paper.title, titleSummaryTerms, 'keyword-highlight')
+      : paper.title;
+    const highlightedSummary = titleSummaryTerms.length > 0
+      ? highlightMatches(cardSummaryText, titleSummaryTerms, 'keyword-highlight')
+      : cardSummaryText;
 
     // 高亮作者（作者过滤 + 文本搜索）
     const authorTerms = [];
@@ -1589,24 +1631,31 @@ function showPaperDetails(paper, paperIndex) {
   // 添加匹配标记
   const matchedPaperClass = paper.isMatched ? 'matched-paper-details' : '';
   
+  // 中文模式：TL;DR + AI 分节总结 + 底部附原始摘要；英文模式：仅显示原始摘要
+  const isZhSummary = summaryLang !== 'en';
+
   const modalContent = `
     <div class="paper-details ${matchedPaperClass}">
       <p><strong>Authors: </strong>${highlightedAuthors}</p>
       <p><strong>Categories: </strong>${categoryDisplay}</p>
       <p><strong>Date: </strong>${formatDate(paper.date)}</p>
-      
-      
+
+      ${isZhSummary ? `
       <h3>TL;DR</h3>
       <p>${highlightedSummary}</p>
-      
+
       <div class="paper-sections">
         ${paper.motivation ? `<div class="paper-section"><h4>Motivation</h4><p>${highlightedMotivation}</p></div>` : ''}
         ${paper.method ? `<div class="paper-section"><h4>Method</h4><p>${highlightedMethod}</p></div>` : ''}
         ${paper.result ? `<div class="paper-section"><h4>Result</h4><p>${highlightedResult}</p></div>` : ''}
         ${paper.conclusion ? `<div class="paper-section"><h4>Conclusion</h4><p>${highlightedConclusion}</p></div>` : ''}
       </div>
-      
+
       ${highlightedAbstract ? `<h3>Abstract</h3><p class="original-abstract">${highlightedAbstract}</p>` : ''}
+      ` : `
+      <h3>Abstract</h3>
+      <p class="original-abstract">${highlightedAbstract}</p>
+      `}
       
       <div class="pdf-preview-section">
         <div class="pdf-header">

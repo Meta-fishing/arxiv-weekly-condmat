@@ -217,6 +217,16 @@ def main():
             "overview": digest.overview,
             "highlights": [h.model_dump() for h in digest.highlights],
             "trend": digest.trend,
+            # 文献引用：由程序从匹配论文生成（作者、标题、arXiv 链接）
+            "references": [
+                {
+                    "id": p["id"],
+                    "title": p.get("title", ""),
+                    "authors": p.get("authors", []),
+                    "url": p.get("abs") or f"https://arxiv.org/abs/{p['id']}",
+                }
+                for p in papers[:50]
+            ],
         })
 
     if not topics_out:
