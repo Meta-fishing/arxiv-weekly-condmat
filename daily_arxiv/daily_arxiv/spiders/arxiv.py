@@ -98,13 +98,14 @@ class ArxivSpider(scrapy.Spider):
     def _enrich_all(self):
         ids = list(self._pending)
         if not ids:
-            self.logger.error("No papers matched in listings; skipping API enrichment")
+            self.logger.error("No papers matched in listings; skipping enrichment")
             return
 
+        # 首选：批量 arXiv API 查询（2~3 次调用，符合 ToS 每 3 秒 1 次请求的限制）
         client = arxiv.Client(
             page_size=200,
             delay_seconds=3,
-            num_retries=5,
+            num_retries=3,
         )
         fetched = {}
         for i in range(0, len(ids), self.ID_CHUNK_SIZE):
@@ -117,21 +118,57 @@ class ArxivSpider(scrapy.Spider):
                 self.logger.error(f"arXiv API batch query failed for chunk {i // self.ID_CHUNK_SIZE + 1}: {e}")
 
         self.logger.info(f"arXiv API returned {len(fetched)} / {len(ids)} papers")
-        if not fetched:
-            self.logger.error(
-                "arXiv API returned zero papers (possible API outage or IP block). "
-                "The workflow will fail on the empty-data check."
-            )
+
+        if fetched:
+            for arxiv_id, paper in fetched.items():
+                yield {
+                    "id": arxiv_id,
+                    "pdf": f"https://arxiv.org/pdf/{arxiv_id}",
+                    "abs": f"https://arxiv.org/abs/{arxiv_id}",
+                    "authors": [a.name for a in paper.authors],
+                    "title": paper.title,
+                    "categories": paper.categories,
+                    "comment": paper.comment,
+                    "summary": paper.summary,
+                }
             return
 
-        for arxiv_id, paper in fetched.items():
-            yield {
-                "id": arxiv_id,
-                "pdf": f"https://arxiv.org/pdf/{arxiv_id}",
-                "abs": f"https://arxiv.org/abs/{arxiv_id}",
-                "authors": [a.name for a in paper.authors],
-                "title": paper.title,
-                "categories": paper.categories,
-                "comment": paper.comment,
-                "summary": paper.summary,
-            }
+        # 兜底：arXiv API 被限流/封禁（403/429）时，直接抓取 abs 页面 HTML。
+        # robots.txt 允许 /abs，Crawl-delay 15 秒由 Scrapy 自动遵守（约 200 篇 ≈ 50 分钟）。
+        self.logger.warning(
+            "arXiv API unavailable; falling back to abs-page scraping "
+            "(slower, ~15s/paper per robots.txt crawl-delay)"
+        )
+        for arxiv_id in ids:
+            yield scrapy.Request(
+                url=f"https://arxiv.org/abs/{arxiv_id}",
+                callback=self.parse_abs,
+                meta={"arxiv_id": arxiv_id},
+            )
+
+    def parse_abs(self, response):
+        """从 arXiv abs 页面直接提取元数据（API 不可用时的兜底路径）。"""
+        arxiv_id = response.meta["arxiv_id"]
+
+        title = "".join(response.css("h1.title.mathjax ::text").getall())
+        title = title.replace("Title:", "", 1).strip()
+
+        authors = [a.strip() for a in response.css("div.authors a::text").getall() if a.strip()]
+
+        abstract = "".join(response.css("blockquote.abstract.mathjax ::text").getall())
+        abstract = abstract.replace("Abstract:", "", 1)
+        abstract = abstract.replace("△ Less", "").replace("▽ More", "").strip()
+
+        comment_texts = response.css("td.tablecell.comments ::text").getall()
+        comment = " ".join(t.strip() for t in comment_texts if t.strip()) or None
+
+        yield {
+            "id": arxiv_id,
+            "pdf": f"https://arxiv.org/pdf/{arxiv_id}",
+            "abs": f"https://arxiv.org/abs/{arxiv_id}",
+            "authors": authors,
+            "title": title,
+            "categories": self._pending.get(arxiv_id, []),
+            "comment": comment,
+            "summary": abstract,
+        }
