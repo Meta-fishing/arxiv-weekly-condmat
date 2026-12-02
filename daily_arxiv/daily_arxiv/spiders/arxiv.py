@@ -10,8 +10,9 @@ class ArxivSpider(scrapy.Spider):
         super().__init__(*args, **kwargs)
         categories = os.environ.get("CATEGORIES") or "cond-mat.str-el,cond-mat.quant-gas"
         categories = categories.split(",")
-        # 保存目标分类列表，用于后续验证
-        self.target_categories = set(map(str.strip, categories))
+        # 保存目标分类列表（有序），用于归属板块与后续验证
+        self.target_categories_ordered = list(map(str.strip, categories))
+        self.target_categories = set(self.target_categories_ordered)
         self.start_urls = [
             f"https://arxiv.org/list/{cat}/recent?show=2000" for cat in self.target_categories
         ]  # 起始URL（/recent 页面覆盖最近5个工作日的论文，适合每周抓取一次；
@@ -24,6 +25,18 @@ class ArxivSpider(scrapy.Spider):
 
     # 每个批次最多查询多少个 ID（arXiv API 的 id_list 一次请求不宜过长）
     ID_CHUNK_SIZE = 100
+
+    def _target_first(self, cats):
+        """把命中的目标分类排到首位（决定论文归属板块），其余保持原顺序。
+
+        避免交叉论文（如主分类 quant-ph、交叉到 quant-gas）在展示时被归入
+        目标分类之外的板块。
+        """
+        cats = list(cats)
+        for target in self.target_categories_ordered:
+            if target in cats:
+                return [target] + [c for c in cats if c != target]
+        return cats
 
     def parse(self, response):
         # 提取页面顶部锚点（含标签文本）
@@ -127,7 +140,7 @@ class ArxivSpider(scrapy.Spider):
                     "abs": f"https://arxiv.org/abs/{arxiv_id}",
                     "authors": [a.name for a in paper.authors],
                     "title": paper.title,
-                    "categories": paper.categories,
+                    "categories": self._target_first(paper.categories),
                     "comment": paper.comment,
                     "summary": paper.summary,
                 }
@@ -168,7 +181,7 @@ class ArxivSpider(scrapy.Spider):
             "abs": f"https://arxiv.org/abs/{arxiv_id}",
             "authors": authors,
             "title": title,
-            "categories": self._pending.get(arxiv_id, []),
+            "categories": self._target_first(self._pending.get(arxiv_id, [])),
             "comment": comment,
             "summary": abstract,
         }

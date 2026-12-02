@@ -1034,8 +1034,11 @@ function parseJsonlData(jsonlText, date) {
       }
       
       let allCategories = Array.isArray(paper.categories) ? paper.categories : [paper.categories];
-      
-      const primaryCategory = allCategories[0];
+
+      // 归属板块：优先归入目标分类（str-el / quant-gas），避免交叉论文
+      // 以 quant-ph、hep-th 等为主分类时产生多余的板块
+      const targetCategory = allCategories.find(c => TARGET_SECTION_CATEGORIES.includes(c));
+      const primaryCategory = targetCategory || allCategories[0];
       
       if (!result[primaryCategory]) {
         result[primaryCategory] = [];
@@ -1500,6 +1503,9 @@ const CATEGORY_SECTION_NAMES = {
   'cond-mat.str-el': '强关联电子系统',
   'cond-mat.quant-gas': '量子气体',
 };
+
+// 目标分类（站点只呈现这两个板块的论文）
+const TARGET_SECTION_CATEGORIES = ['cond-mat.str-el', 'cond-mat.quant-gas'];
 
 function primaryCategoryOf(paper) {
   return Array.isArray(paper.category) ? paper.category[0] : paper.category;
