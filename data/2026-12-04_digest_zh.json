@@ -1,0 +1,523 @@
+{
+  "date": "2026-12-04",
+  "topics": [
+    {
+      "id": "cuprate",
+      "title": "铜氧化物超导",
+      "paper_count": 6,
+      "overview": "本周铜氧化物方向的六篇论文虽无直接的新实验发现（仅一篇镍基实验可作对照），但集中体现了理论方法层面对强关联超导核心问题的推进。方法端，可微分变分投影量子蒙特卡洛（VPQMC）借助自动微分最小化虚时投影能量，在二维 Hubbard 模型掺杂条纹相上给出更优能量基准；元胞 DMFT 结合 BKT 判据计算超流刚度，再现铜氧化物 T_c 由配对强度与相位刚度共同决定的穹顶图像。关联电声耦合方面，超胞有限差分 + DMFT 方案首次在全声子波矢上评估声子对电阻率与 Seebeck 系数的贡献，为非常规热电输运提供新工具。综述性工作系统梳理吸引型 Hubbard 模型与局域对超导、BCS-BEC 渡越的脉络。此外，kagome 金属中 van Hove 填充附近的电荷涨落赝能隙机制，以及加压 La₃Ni₂O₇ 中与 SDW 竞争的磁涨落和无能隙多带 s 波配对，为理解赝能隙与配对对称性提供了邻近体系的参照。",
+      "highlights": [
+        {
+          "id": "2612.03996",
+          "title": "Differentiable Variational Projector Quantum Monte Carlo: Accurate Simulation of the Hubbard Model",
+          "comment": "自动微分结合 Gutzwiller 投影与有限虚时演化，为二维 Hubbard 模型条纹相给出更优能量基准。"
+        },
+        {
+          "id": "2611.39040",
+          "title": "Superfluid Stiffness and the BKT Transition Temperature in Models for Cuprate Superconductors",
+          "comment": "元胞 DMFT 算超流刚度结合 BKT 判据，直接再现铜氧化物穹顶源于配对强度与相位刚度的竞争。"
+        },
+        {
+          "id": "2612.05762",
+          "title": "Unconventional Thermoelectricity from Dynamical Electron-Phonon Coupling",
+          "comment": "超胞有限差分 + DMFT 给出全波矢关联电声耦合，可用于声子对输运与热电响应的定量评估。"
+        },
+        {
+          "id": "2611.39741",
+          "title": "Competing magnetism and weakly anisotropic superconductivity in pressurized single-crystal La$_3$Ni$_2$O$_7$",
+          "comment": "拉曼追踪双 Q 磁/电荷不稳定性与超导互斥，无能隙多带 s 波配对排除 d 波，可资铜氧化物对照。"
+        }
+      ],
+      "trend": "本周动向是强关联数值方法（可微分 QMC、元胞 DMFT、DMFT 内关联电声耦合）向更高精度与更真实的可测量量推进，同时借 kagome 与镍基体系反照铜氧化物的赝能隙与配对对称性问题。",
+      "references": [
+        {
+          "id": "2612.05762",
+          "title": "Unconventional Thermoelectricity from Dynamical Electron-Phonon Coupling",
+          "authors": [
+            "David J. Abramovitch",
+            "Jennifer Coulter",
+            "Andrew J. Millis"
+          ],
+          "url": "https://arxiv.org/abs/2612.05762"
+        },
+        {
+          "id": "2612.03996",
+          "title": "Differentiable Variational Projector Quantum Monte Carlo: Accurate Simulation of the Hubbard Model",
+          "authors": [
+            "Shao-Hang Shi",
+            "Cong Zhang",
+            "Xiaodong Wang",
+            "Shi-Xin Zhang",
+            "Zi-Xiang Li"
+          ],
+          "url": "https://arxiv.org/abs/2612.03996"
+        },
+        {
+          "id": "2611.39562",
+          "title": "The Hubbard models with short-range attraction and their generalizations: applications to high-temperature superconductivity and beyond",
+          "authors": [
+            "Konrad Jerzy Kapcia",
+            "Agnieszka Cichy",
+            "Tomasz Kostyrko"
+          ],
+          "url": "https://arxiv.org/abs/2611.39562"
+        },
+        {
+          "id": "2611.39928",
+          "title": "Precursor pseudogap from charge fluctuations in kagome metals",
+          "authors": [
+            "Yuan Tian",
+            "Sergey Y. Savrasov"
+          ],
+          "url": "https://arxiv.org/abs/2611.39928"
+        },
+        {
+          "id": "2611.39040",
+          "title": "Superfluid Stiffness and the BKT Transition Temperature in Models for Cuprate Superconductors",
+          "authors": [
+            "Yueyi Wang",
+            "Jiaming Wang",
+            "Päivi Törmä",
+            "Kristjan Haule"
+          ],
+          "url": "https://arxiv.org/abs/2611.39040"
+        },
+        {
+          "id": "2611.39741",
+          "title": "Competing magnetism and weakly anisotropic superconductivity in pressurized single-crystal La$_3$Ni$_2$O$_7$",
+          "authors": [
+            "Hengyuan Zhang",
+            "Deyuan Hu",
+            "Jun Shu",
+            "Junfeng Chen",
+            "Lauro B. Braz",
+            "Dengjing Wang",
+            "Chaoxin Huang",
+            "Bing Shen",
+            "Ilya M. Eremin",
+            "Hualei Sun",
+            "Ge He",
+            "Jun Shen andMeng Wang"
+          ],
+          "url": "https://arxiv.org/abs/2611.39741"
+        }
+      ]
+    },
+    {
+      "id": "numerics",
+      "title": "强关联数值计算",
+      "paper_count": 30,
+      "overview": "本周「强关联数值计算」方向呈现出明显的\"方法工程化\"与\"拟设物理化\"并进的态势。方法层面，神经量子态与变分蒙特卡洛框架持续向大规模、可扩展演进：jVMC 2.0 基于 JAX 重构并支持多 GPU/多节点分片，PyGFMC 借 GPU 实现近三个数量级的吞吐提升并支持高达 10^7 walker 与神经导引波函数，exa-dmrg 将开源 DMRG 推进至数百 GPU 的 exascale 规模；同时可微分 VPQMC、KAN 增强 Deep Sets 拟设、QSCI-seeded DMRG 等从拟设表达力与初始化策略两端改善收敛与精度，分叉张量网络零温杂质求解器则为团簇 DMFT 提供了实频谱新工具。物理应用上，Hubbard 模型的超流刚度与 BKT 转变温度、La₃Ni₂O₇ 的关联-电声锁定、kagome 金属赝能隙前驱、单锥手征 Ising 临界指数、分数量子霍尔 Halperin 态的稳定性与可积边缘等均有实质推进；阻挫磁体方面，超导量子处理器上的可编程阻挫 XY 模型与杂质探测基态相的局域判据形成实验-理论对照。整体看，算法与硬件的协同设计正在重塑该领域的可及尺度。",
+      "highlights": [
+        {
+          "id": "2612.03996",
+          "title": "Differentiable Variational Projector Quantum Monte Carlo: Accurate Simulation of the Hubbard Model",
+          "comment": "以自动微分直接最小化虚时投影能量，为二维 Hubbard 掺杂条纹相树立最优能量基准，思路简洁而强大。"
+        },
+        {
+          "id": "2611.37075",
+          "title": "Single-Cone Chiral Ising Universality from Quantum Monte Carlo on the Sphere",
+          "comment": "球面投影 QMC 加联合层更新大幅降本，模拟至 612 轨道，首度给出单锥手征 Ising 临界指数并验证普适类。"
+        },
+        {
+          "id": "2611.40656",
+          "title": "Fork Tensor Network Solver for Cluster Dynamical Mean-Field Theory",
+          "comment": "分叉张量积态零温杂质求解器结合复时间演化与受控键维扩张，打通多轨道团簇 DMFT 实频谱计算。"
+        },
+        {
+          "id": "2612.03288",
+          "title": "Self-Binding and Chiral Pairing in Microwave-Shielded Fermionic Polar Molecules: Physics-Guided Neural Quantum States",
+          "comment": "物理引导 NQS 用紧凑 Pfaffian-Jastrow 拟设复现 backflow 主体物理，定量给出手性 p 波配对与凝聚分数。"
+        },
+        {
+          "id": "2611.37982",
+          "title": "PyGFMC: GPU-accelerated Green's Function Monte Carlo",
+          "comment": "JAX 实现的免符号问题 GFMC，吞吐提升近三个数量级，支撑 10^7 walker 与高维神经导引波函数。"
+        }
+      ],
+      "trend": "神经量子态与蒙特卡洛/DMRG 求解器正加速走向 GPU-JAX 化、可微分化与模块化软件生态，并将拟设设计与物理直觉深度绑定以攻克掺杂 Hubbard、极化分子配对与团簇 DMFT 等硬问题。",
+      "references": [
+        {
+          "id": "2612.05762",
+          "title": "Unconventional Thermoelectricity from Dynamical Electron-Phonon Coupling",
+          "authors": [
+            "David J. Abramovitch",
+            "Jennifer Coulter",
+            "Andrew J. Millis"
+          ],
+          "url": "https://arxiv.org/abs/2612.05762"
+        },
+        {
+          "id": "2612.04489",
+          "title": "Programmable Frustrated XY Magnets on a Superconducting Quantum Processor",
+          "authors": [
+            "Andreas Feuerpfeil",
+            "Johannes Motruk",
+            "Dmitry Abanin",
+            "Nikita Astrakhantsev"
+          ],
+          "url": "https://arxiv.org/abs/2612.04489"
+        },
+        {
+          "id": "2612.04486",
+          "title": "Impurity Detection of Ground-State Phases in Two-Dimensional Quantum Magnets",
+          "authors": [
+            "Mostafa Ali",
+            "Ceren B. Dag"
+          ],
+          "url": "https://arxiv.org/abs/2612.04486"
+        },
+        {
+          "id": "2612.05785",
+          "title": "Beyond Pair Correlations: Compact and Interpretable Neural Wave Functions for Bose Fluids from Kolmogorov-Arnold Networks",
+          "authors": [
+            "Mykola Luhanko",
+            "Illia Lukin",
+            "Denys I. Bondar",
+            "Andrii G. Sotnikov"
+          ],
+          "url": "https://arxiv.org/abs/2612.05785"
+        },
+        {
+          "id": "2612.05679",
+          "title": "Neural Quantum States for Strongly Correlated Systems",
+          "authors": [
+            "Annabelle Bohrdt"
+          ],
+          "url": "https://arxiv.org/abs/2612.05679"
+        },
+        {
+          "id": "2612.03288",
+          "title": "Self-Binding and Chiral Pairing in Microwave-Shielded Fermionic Polar Molecules: Physics-Guided Neural Quantum States",
+          "authors": [
+            "Leonard Paul Bleiziffer",
+            "Lei Wang",
+            "Tao Shi"
+          ],
+          "url": "https://arxiv.org/abs/2612.03288"
+        },
+        {
+          "id": "2612.03996",
+          "title": "Differentiable Variational Projector Quantum Monte Carlo: Accurate Simulation of the Hubbard Model",
+          "authors": [
+            "Shao-Hang Shi",
+            "Cong Zhang",
+            "Xiaodong Wang",
+            "Shi-Xin Zhang",
+            "Zi-Xiang Li"
+          ],
+          "url": "https://arxiv.org/abs/2612.03996"
+        },
+        {
+          "id": "2612.03802",
+          "title": "QSCI-Seeded DMRG: Initializing Density Matrix Renormalization Group Calculations with Quantum-Selected Configuration Interaction Wave Functions",
+          "authors": [
+            "Yuya O. Nakagawa",
+            "Soichiro Nishio",
+            "Wataru Mizukami"
+          ],
+          "url": "https://arxiv.org/abs/2612.03802"
+        },
+        {
+          "id": "2612.03405",
+          "title": "First-Principles Strong-Field Large-Amplitude Real-Time Electron Dynamics",
+          "authors": [
+            "Shuo-Yi Hu",
+            "Bing Gu"
+          ],
+          "url": "https://arxiv.org/abs/2612.03405"
+        },
+        {
+          "id": "2611.40167",
+          "title": "Scalable simulation of strongly interacting trapped ultracold bosons with an exact pair-correlated ansatz",
+          "authors": [
+            "Dawid A. Hryniuk",
+            "Mateusz Pańtak",
+            "Kazimierz Rzążewski"
+          ],
+          "url": "https://arxiv.org/abs/2611.40167"
+        },
+        {
+          "id": "2612.05603",
+          "title": "Stabilizer tensor networks: advantages and limitations",
+          "authors": [
+            "Yuguo Shao",
+            "Zhenyu Chen",
+            "Yimin Lu",
+            "Song Cheng",
+            "Zi-Wen Liu"
+          ],
+          "url": "https://arxiv.org/abs/2612.05603"
+        },
+        {
+          "id": "2612.03874",
+          "title": "Diagrammatic quasi-Monte Carlo study of a one-dimensional strongly interacting Fermi gas at finite temperatures",
+          "authors": [
+            "Hiroyuki Tajima"
+          ],
+          "url": "https://arxiv.org/abs/2612.03874"
+        },
+        {
+          "id": "2611.37401",
+          "title": "Boundaryless non-Hermitian skin effect and exceptional points in the Baxter--Fendley $Z_N$ spin chain",
+          "authors": [
+            "Xu Feng",
+            "Shu Chen"
+          ],
+          "url": "https://arxiv.org/abs/2611.37401"
+        },
+        {
+          "id": "2612.02093",
+          "title": "Exact diagonalization of the 331, 33311, and cyclic Halperin states in quantum wells of finite width",
+          "authors": [
+            "Sankar Das Sarma"
+          ],
+          "url": "https://arxiv.org/abs/2612.02093"
+        },
+        {
+          "id": "2611.39928",
+          "title": "Precursor pseudogap from charge fluctuations in kagome metals",
+          "authors": [
+            "Yuan Tian",
+            "Sergey Y. Savrasov"
+          ],
+          "url": "https://arxiv.org/abs/2611.39928"
+        },
+        {
+          "id": "2611.37075",
+          "title": "Single-Cone Chiral Ising Universality from Quantum Monte Carlo on the Sphere",
+          "authors": [
+            "Yuan Da Liao",
+            "Zi Yang Meng"
+          ],
+          "url": "https://arxiv.org/abs/2611.37075"
+        },
+        {
+          "id": "2611.40823",
+          "title": "Electron Correlations and Electron-Phonon Coupling Lock Lattice-Spin-Charge Ordered Structures in La$_3$Ni$_2$O$_7$",
+          "authors": [
+            "Ye Liu",
+            "Xiao-Di Liu",
+            "Liang-Jian Zou"
+          ],
+          "url": "https://arxiv.org/abs/2611.40823"
+        },
+        {
+          "id": "2611.37958",
+          "title": "Mixed-valence fractional Chern insulators and fractionalized Fermi liquid in a topologically trivial band",
+          "authors": [
+            "Boran Zhou",
+            "Ya-Hui Zhang"
+          ],
+          "url": "https://arxiv.org/abs/2611.37958"
+        },
+        {
+          "id": "2611.41541",
+          "title": "jVMC 2.0: A modular and scalable library for neural quantum states",
+          "authors": [
+            "Massimo Solinas",
+            "Sven Benjamin Kožić",
+            "Wladislaw Krinitsin",
+            "Jonas B. Rigo",
+            "Noe Salmeron",
+            "Markus Schmitt"
+          ],
+          "url": "https://arxiv.org/abs/2611.41541"
+        },
+        {
+          "id": "2611.36282",
+          "title": "Spatial extent and entanglement of the Kondo cloud around multiorbital impurities",
+          "authors": [
+            "Adelina A. Orlandini",
+            "Germán G. Blesio",
+            "Claudio J. Gazza",
+            "Luis O. Manuel"
+          ],
+          "url": "https://arxiv.org/abs/2611.36282"
+        },
+        {
+          "id": "2611.39040",
+          "title": "Superfluid Stiffness and the BKT Transition Temperature in Models for Cuprate Superconductors",
+          "authors": [
+            "Yueyi Wang",
+            "Jiaming Wang",
+            "Päivi Törmä",
+            "Kristjan Haule"
+          ],
+          "url": "https://arxiv.org/abs/2611.39040"
+        },
+        {
+          "id": "2612.02398",
+          "title": "Integrable Halperin fractional quantum Hall edges beyond free theory",
+          "authors": [
+            "Zihan Zhou",
+            "Chen Bai",
+            "Yuqi Li",
+            "Biao Lian",
+            "Xiao Wang"
+          ],
+          "url": "https://arxiv.org/abs/2612.02398"
+        },
+        {
+          "id": "2611.41837",
+          "title": "exa-dmrg: Toward exascale quantum chemistry with open-source DMRG, from a single CPU core to hundreds of GPUs",
+          "authors": [
+            "Fabian Langkabel",
+            "Fabio Tarocco",
+            "Pi A. B. Haase",
+            "Fabijan Pavošević",
+            "Stefan Knecht",
+            "Roberto Di Remigio Eikås"
+          ],
+          "url": "https://arxiv.org/abs/2611.41837"
+        },
+        {
+          "id": "2611.40656",
+          "title": "Fork Tensor Network Solver for Cluster Dynamical Mean-Field Theory",
+          "authors": [
+            "Tae-Young Lee",
+            "Jeong-Hyeok Cha",
+            "Heung-Sik Kim",
+            "Hyun-Yong Lee"
+          ],
+          "url": "https://arxiv.org/abs/2611.40656"
+        },
+        {
+          "id": "2611.37982",
+          "title": "PyGFMC: GPU-accelerated Green's Function Monte Carlo",
+          "authors": [
+            "Robin Schäfer"
+          ],
+          "url": "https://arxiv.org/abs/2611.37982"
+        },
+        {
+          "id": "2612.02449",
+          "title": "Towards a quantum ruby lattice antiferromagnet",
+          "authors": [
+            "Pratyay Ghosh",
+            "Daniel Guterding",
+            "Akira Matsuo",
+            "Koichi Kindo",
+            "Taketo Nakatani",
+            "Chishiro Michioka",
+            "Harald O. Jeschke",
+            "Hiroaki Ueda"
+          ],
+          "url": "https://arxiv.org/abs/2612.02449"
+        },
+        {
+          "id": "2611.36816",
+          "title": "Quantum impurity solver for DFT+DMFT: real-frequency spectral function of Fe-heme on a trapped-ion quantum processor",
+          "authors": [
+            "Juan W. Pedersen",
+            "Evgeny Plekhanov",
+            "Kazuhiro Seki",
+            "Kentaro Yamamoto",
+            "David Muñoz Ramo",
+            "Seiji Yunoki"
+          ],
+          "url": "https://arxiv.org/abs/2611.36816"
+        },
+        {
+          "id": "2611.35336",
+          "title": "Altermagnetic spin splitting across the Slater-Mott crossover",
+          "authors": [
+            "Philipp Werner",
+            "Francesco Petocchi",
+            "Sayed Ali Akbar Ghorashi"
+          ],
+          "url": "https://arxiv.org/abs/2611.35336"
+        },
+        {
+          "id": "2611.41113",
+          "title": "Surface criticality in the low-energy entanglement spectrum of the (2+1)D transverse-field Ising model",
+          "authors": [
+            "Jiwen Chen",
+            "Zhe Wang",
+            "Zheng Yan",
+            "Bin-Bin Mao"
+          ],
+          "url": "https://arxiv.org/abs/2611.41113"
+        },
+        {
+          "id": "2611.35581",
+          "title": "Time-dependent resonating Hartree-Fock theory for correlated electron-lattice dynamics: a nonorthogonal multiconfiguration variational approach",
+          "authors": [
+            "Norikazu Tomita",
+            "Akira Takahashi"
+          ],
+          "url": "https://arxiv.org/abs/2611.35581"
+        }
+      ]
+    },
+    {
+      "id": "cavity",
+      "title": "cavity-QED 与光-物质相互作用",
+      "paper_count": 4,
+      "overview": "本周四篇工作呈现出\"强关联晶格/自旋体系与光场耦合\"的收敛态势，方法论上则从微观变分到严格解析界再到相图分类各有侧重。其一，基于时间依赖非高斯变分拟设的二维 Holstein 模型微观理论，将光激发电荷密度波的超快实时光响应纳入统一框架，为腔外但同源的电子-声子问题提供了可迁移的非微扰工具。其二，自旋 Holstein 模型的裸振子截断研究给出体积极限一致的误差上下界，标度 N^{-1/8}e^{-βωN+h√N} 直接约束了数值模拟中有限局部基的可靠性，对腔-QED 晶格模型的数值实践具警示意义。其三，腔中介动力学晶格与外部光晶格叠加生成光致莫尔晶格，揭示准周期性、非局域腔反馈与非线性共同支配的局域化转变、双稳性及涡旋态制备路径，构成光-物质相互作用中的新结构范式。其四，腔耦合反铁磁海森堡链给出连续与一级超辐射相变及非常规量子临界端点，序参量跳变指数 3/8 指向自旋饱和场附近非解析量子涨落的独特作用。总体看，非微扰方法与严格标度界、莫尔型腔调控、以及超辐射临界性的精细刻画构成三条主线。",
+      "highlights": [
+        {
+          "id": "2611.35856",
+          "title": "Superradiant phase transitions and a singular quantum critical endpoint in a cavity-coupled Heisenberg chain",
+          "comment": "反铁磁链-腔耦合给出连续与一级超辐射相变及跳变指数3/8的奇异量子临界端点，值得关注。"
+        },
+        {
+          "id": "2612.05411",
+          "title": "Solitons and vortex solitons in Bose-Einstein condensates in cavity-induced moire lattices",
+          "comment": "腔反馈与光晶格叠加成莫尔势，实现孤子与涡旋局域态的双稳调控及动态制备方案。"
+        },
+        {
+          "id": "2612.02817",
+          "title": "Microscopic Theory of Ultrafast Charge-Density-Wave Dynamics",
+          "comment": "非高斯变分拟设统一刻画光驱动各区间电荷密度波的实时动力学，方法可迁移至腔晶格体系。"
+        },
+        {
+          "id": "2612.03342",
+          "title": "Bare Oscillator Cutoffs, Clustering and Thermodynamic Limits in the Holstein Model",
+          "comment": "给出有限振子截断误差的体积极限一致界，为晶格光-物质数值模拟提供可靠性标度。"
+        }
+      ],
+      "trend": "本周动向是强关联自旋/晶格体系与腔场的耦合正被推向定量化：既用非微扰方法刻画超快动力学，也以严格误差界与精细临界指数约束理论与数值的可信度。",
+      "references": [
+        {
+          "id": "2612.02817",
+          "title": "Microscopic Theory of Ultrafast Charge-Density-Wave Dynamics",
+          "authors": [
+            "Vishal K. Sharma",
+            "Yash Palan",
+            "Falko Pientka"
+          ],
+          "url": "https://arxiv.org/abs/2612.02817"
+        },
+        {
+          "id": "2612.03342",
+          "title": "Bare Oscillator Cutoffs, Clustering and Thermodynamic Limits in the Holstein Model",
+          "authors": [
+            "Davis Rens"
+          ],
+          "url": "https://arxiv.org/abs/2612.03342"
+        },
+        {
+          "id": "2612.05411",
+          "title": "Solitons and vortex solitons in Bose-Einstein condensates in cavity-induced moire lattices",
+          "authors": [
+            "Chenhui Wang",
+            "Yongping Zhang",
+            "Vladimir V. Konotop"
+          ],
+          "url": "https://arxiv.org/abs/2612.05411"
+        },
+        {
+          "id": "2611.35856",
+          "title": "Superradiant phase transitions and a singular quantum critical endpoint in a cavity-coupled Heisenberg chain",
+          "authors": [
+            "Xiaotong Chen",
+            "Yiming Wang",
+            "Jianda Wu"
+          ],
+          "url": "https://arxiv.org/abs/2611.35856"
+        }
+      ]
+    }
+  ]
+}
