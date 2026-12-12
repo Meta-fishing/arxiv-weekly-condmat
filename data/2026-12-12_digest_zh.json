@@ -1,0 +1,589 @@
+{
+  "date": "2026-12-12",
+  "topics": [
+    {
+      "id": "cuprate",
+      "title": "铜氧化物超导",
+      "paper_count": 6,
+      "overview": "本周铜氧化物超导方向的 6 篇论文呈现出\"新现象—新机制—新方法\"三条并进的格局。现象层面，Tl₂Ba₂CuO₆₊δ 在极近平行磁场下于 Tc 以下出现电阻上升的 Josephson 孤子绝缘态，为层间耦合与相位涨落提供了新的观测窗口；机制层面，掺杂诱导电荷无序将带电 Néel 畴壁钉扎成玻璃态的理论，以二能级系统自然解释线性电阻率与线性热容，为奇异金属行为给出一个不依赖量子临界涨落的替代图像。方法层面，机器学习从单一动力学自旋结构因子反演梯状铜氧化物有效单带哈密顿量参数，并在 Sr₁₄Cu₂₄O₄₁ 实验数据上验证，展示了谱学数据到微观模型的可行闭环。此外，FeSe 面内各向异性研究提示正交向列畴的空间不均匀性可模拟四重对称，对铜氧化物中向列性判据具有方法论警示意义；三维吸引费米 Hubbard 模型的晶格超流证据与 Rydberg 格点规范模拟中的自旋子—弦动力学，则为强关联超导与规范场描述提供了新的量子模拟参照。总体而言，本周边界态、无序玻璃机制与数据驱动反演构成三个值得追踪的着力点。",
+      "highlights": [
+        {
+          "id": "2612.16589",
+          "title": "Josephson Solitonic Insulator in Tl$_2$Ba$_2$CuO$_{6+\\delta}$",
+          "comment": "近平行磁场下 Tc 以下电阻升至 20 倍，给出铜氧化物中孤子绝缘态的直接输运证据。"
+        },
+        {
+          "id": "2612.15694",
+          "title": "Charged Glass Mechanism of Strange Metallicity in High-Temperature Superconductors",
+          "comment": "钉扎带电 Néel 畴壁玻璃态以二能级系统导出线性电阻率与线性热容，机制简洁可检验。"
+        },
+        {
+          "id": "2612.07965",
+          "title": "Neural-network-assisted Hamiltonian reconstruction from dynamical spin structure factors of cuprate ladders",
+          "comment": "单谱反演有效模型参数并在 Sr₁₄Cu₂₄O₄₁ 数据上验证，为铜氧化物谱学拟合提供新范式。"
+        },
+        {
+          "id": "2612.11979",
+          "title": "Anisotropy of upper critical field and conductivity in basal plane of twinned FeSe single crystals",
+          "comment": "四重对称 Hc2 源于正交畴空间不均匀而非向列序，提醒审慎解读铜氧化物各向异性数据。"
+        }
+      ],
+      "trend": "本周动向从单一序参量竞争叙事转向\"无序/畴结构 + 层间相位自由度\"的机制重构，并伴随机器学习反演哈密顿量的方法学渗透。",
+      "references": [
+        {
+          "id": "2612.16589",
+          "title": "Josephson Solitonic Insulator in Tl$_2$Ba$_2$CuO$_{6+δ}$",
+          "authors": [
+            "Linus Holeschovsky",
+            "Ayanesh Maiti",
+            "Fabian Vetter",
+            "Sven Badoux",
+            "Dorothee Herrmann",
+            "Caitlin M. Duffy",
+            "Michele Buzzi",
+            "David Vignolles",
+            "Takeyasu Nishio",
+            "Tetsuya Nakamura",
+            "Cyril Proust",
+            "Shimpei Ono",
+            "Seunghyun Khim",
+            "Andreas W. Rost",
+            "Vadim B. Geshkenbein",
+            "Andrew P. Mackenzie",
+            "Carsten Putzke",
+            "Philip J. W. Moll"
+          ],
+          "url": "https://arxiv.org/abs/2612.16589"
+        },
+        {
+          "id": "2612.11979",
+          "title": "Anisotropy of upper critical field and conductivity in basal plane of twinned FeSe single crystals",
+          "authors": [
+            "P. D. Grigoriev",
+            "A. V Sadakov",
+            "A. S. Usoltsev",
+            "D. A. Chareev",
+            "A. N. Vasiliev",
+            "V. P. Martovitskii"
+          ],
+          "url": "https://arxiv.org/abs/2612.11979"
+        },
+        {
+          "id": "2612.13419",
+          "title": "Observation of lattice superfluidity in the 3D attractive fermionic Hubbard model",
+          "authors": [
+            "De-Zhi Zhu",
+            "Yan-Song Zhu",
+            "Yu-Feng Song",
+            "Yu-Xuan Wang",
+            "Hao-Nan Sun",
+            "Si-Yuan Chen",
+            "Chi Zhang",
+            "Dan-Jun Zhang",
+            "Bo-Xuan Wu",
+            "Zhi-Jie Fan",
+            "Yuan-Yao He",
+            "Qijin Chen",
+            "Youjin Deng",
+            "Xing-Can Yao",
+            "Yu-Ao Chen",
+            "Jian-Wei Pan"
+          ],
+          "url": "https://arxiv.org/abs/2612.13419"
+        },
+        {
+          "id": "2612.15694",
+          "title": "Charged Glass Mechanism of Strange Metallicity in High-Temperature Superconductors",
+          "authors": [
+            "Victor Galitski"
+          ],
+          "url": "https://arxiv.org/abs/2612.15694"
+        },
+        {
+          "id": "2612.10596",
+          "title": "Direct spatiotemporal observation of spinons on a Rydberg quantum simulator",
+          "authors": [
+            "Tsz-Chun Tsui",
+            "Feng Chen",
+            "Xiaoyu Jiang",
+            "Wei Xu",
+            "Yuanjiang Tang",
+            "Kunhong Shen",
+            "Kunlun Dai",
+            "Zhaodong Huo",
+            "Zhigao Li",
+            "Xinhui Liang",
+            "Yangyang Liu",
+            "An Luo",
+            "Yanxing Luo",
+            "Haoran Qin",
+            "Jifa Sun",
+            "Zhiyong Tan",
+            "Wenping Wang",
+            "Xiaoling Wu",
+            "Guitian You",
+            "Xingyu Zhao",
+            "Entong Zhao",
+            "Yang Zou",
+            "Xiaobin Ma",
+            "Bing Yang",
+            "Chang-Yan Wang",
+            "Xue-Feng Zhang",
+            "Qi-Kun Xue",
+            "Dongyang Cao"
+          ],
+          "url": "https://arxiv.org/abs/2612.10596"
+        },
+        {
+          "id": "2612.07965",
+          "title": "Neural-network-assisted Hamiltonian reconstruction from dynamical spin structure factors of cuprate ladders",
+          "authors": [
+            "Myron Theocharakis",
+            "Hannah Lange",
+            "Tizian Blatz",
+            "Annabelle Bohrdt"
+          ],
+          "url": "https://arxiv.org/abs/2612.07965"
+        }
+      ]
+    },
+    {
+      "id": "numerics",
+      "title": "强关联数值计算",
+      "paper_count": 26,
+      "overview": "本周「强关联数值计算」方向的 26 篇论文呈现三条主线。其一是量子嵌入与多体方法向真实材料的推进：全胞 DMFT 澄清了无限层镍酸盐中局域轨道依赖主要源于关联空间截断（2612.15028），DFT+DMFT 首次给出 CrN 的关联图像（2612.12157），HP-DMFT 则将嵌入思想移植到磁振子体系（2612.07870），Luttinger–Ward 框架下的轨道磁化率推导（2612.15673）与 DMFT 反常霍尔/能斯特算法（2612.14459）也属同一脉络。其二是神经量子态与张量网络的算法革新：准粒子拟设与 Pauli 传播方法把谱函数计算推向大尺度二维体系（2612.08449、2612.17286），C-METTS、回路迹估计量与 TensorMC 库则分别改进了热态采样、多点关联测量与 PEPS 变分蒙特卡洛的工程实现（2612.13861、2612.10392、2612.08627）；张量网络信念传播的自由能综述（2612.13693）提供了统一理论视角。其三是量子多体问题的复杂性与非常规相：亚指数经典算法框架挑战量子能隙假设（2612.15446），准周期 Hubbard 链的级联拓扑 Mott 相（2612.11901）、手性纠缠谱临界态构造（2612.11998）与 kagome 热霍尔张量网络研究（2612.06856）拓展了相图与拓扑响应。此外，AI 智能体自主编写 GPU 加速 DMRG 程序（2612.15591）标志着科研软件开发范式的变化。",
+      "highlights": [
+        {
+          "id": "2612.15446",
+          "title": "Classical algorithms for quantum many-body systems in equilibrium",
+          "comment": "亚指数时间、多项式空间同时估计基态能量与配分函数，直接冲击量子能隙指数时间假设，值得数值界认真审视。"
+        },
+        {
+          "id": "2612.08449",
+          "title": "Large scale spectroscopy of quantum matter with quasiparticle neural quantum states",
+          "comment": "准粒子拟设让 ViT-弦键态神经量子态可算大尺度二维谱函数，补上 NQS 动力学计算的短板。"
+        },
+        {
+          "id": "2612.10392",
+          "title": "Loop-Trace Estimators for Multipoint Space-Time Correlations in Quantum Monte Carlo",
+          "comment": "回路迹估计量在未修改的配分函数采样中一次给出多点关联与 RDM，无 Trotter 误差，实用价值高。"
+        },
+        {
+          "id": "2612.11901",
+          "title": "Cascade of topological Mott phases in quasiperiodic Hubbard chains",
+          "comment": "准周期 Hubbard 链中拓扑/非拓扑 Mott 绝缘体嵌套与级联转变，为关联局域化相图提供清晰基准。"
+        },
+        {
+          "id": "2612.15591",
+          "title": "When the Code Writes Itself: AI Agents Are Reshaping the Development of Complex Software in Quantum Chemistry",
+          "comment": "AI 智能体数月内自主完成 GPU 加速 DMRG 程序并超越现有开源实现，预示数值工具开发方式之变。"
+        }
+      ],
+      "trend": "神经量子态、张量网络与量子嵌入方法正加速融合并向大尺度、真实材料与激发谱计算延伸，同时 AI 辅助的算法与软件开发开始实质性介入数值强关联研究。",
+      "references": [
+        {
+          "id": "2612.14459",
+          "title": "Electron correlation effects on the intrinsic anomalous Hall and Nernst effect",
+          "authors": [
+            "Takuya Matsumoto",
+            "Takashi Koretsune"
+          ],
+          "url": "https://arxiv.org/abs/2612.14459"
+        },
+        {
+          "id": "2612.15028",
+          "title": "Orbital localization dependence in full-cell dynamical mean-field theory of an infinite-layer nickelate",
+          "authors": [
+            "Linqing Peng",
+            "Huanchen Zhai",
+            "Tianyu Zhu",
+            "Garnet Kin-Lic Chan"
+          ],
+          "url": "https://arxiv.org/abs/2612.15028"
+        },
+        {
+          "id": "2612.17078",
+          "title": "Exact natural orbitals and occupations of He, H$_2$ and HeH$^+$ from Hylleraas-like wave functions",
+          "authors": [
+            "Valerio Olevano",
+            "Paolo E. Trevisanutto"
+          ],
+          "url": "https://arxiv.org/abs/2612.17078"
+        },
+        {
+          "id": "2612.13693",
+          "title": "Belief Propagation for Tensor Networks: A Free Energy Perspective",
+          "authors": [
+            "Joseph Tindall",
+            "Johnnie Gray",
+            "Siddhant Midha",
+            "Matthew T. Fishman",
+            "Michael P. Zaletel",
+            "Dmitry A. Abanin",
+            "Garnet Kin-Lic Chan",
+            "E. Miles Stoudenmire"
+          ],
+          "url": "https://arxiv.org/abs/2612.13693"
+        },
+        {
+          "id": "2612.12021",
+          "title": "Interpretable AI for Physics-Constrained Reduced Density Matrix Functional Discovery",
+          "authors": [
+            "Alexandre de Camargo",
+            "Isaac L. Huidobro-Meezs",
+            "Eloy Ramos-Cordoba",
+            "Mauricio Rodríguez-Mayorga",
+            "Rodrigo A. Vargas-Hernández"
+          ],
+          "url": "https://arxiv.org/abs/2612.12021"
+        },
+        {
+          "id": "2612.15591",
+          "title": "When the Code Writes Itself: AI Agents Are Reshaping the Development of Complex Software in Quantum Chemistry",
+          "authors": [
+            "Kalman Szenes",
+            "Markus Reiher"
+          ],
+          "url": "https://arxiv.org/abs/2612.15591"
+        },
+        {
+          "id": "2612.12157",
+          "title": "Correlations, magnetism, and lattice distortion in CrN from DFT+DMFT",
+          "authors": [
+            "Tomás Rojas Solorzano",
+            "Ruhi Thorat"
+          ],
+          "url": "https://arxiv.org/abs/2612.12157"
+        },
+        {
+          "id": "2612.11998",
+          "title": "Critical States with Chiral Entanglement Spectra from Local Constraints",
+          "authors": [
+            "Hyun-Yong Lee",
+            "Naoki Kawashima"
+          ],
+          "url": "https://arxiv.org/abs/2612.11998"
+        },
+        {
+          "id": "2612.13861",
+          "title": "Continuous Thermal Evolution from Reweighted Minimally Entangled Typical Thermal States",
+          "authors": [
+            "Rafael D. Soares",
+            "Alexander Wietek"
+          ],
+          "url": "https://arxiv.org/abs/2612.13861"
+        },
+        {
+          "id": "2612.08627",
+          "title": "TensorMC: a Python library for tensor network calculations with Monte Carlo methods",
+          "authors": [
+            "Yantao Wu"
+          ],
+          "url": "https://arxiv.org/abs/2612.08627"
+        },
+        {
+          "id": "2612.08449",
+          "title": "Large scale spectroscopy of quantum matter with quasiparticle neural quantum states",
+          "authors": [
+            "Niccolò Baldelli",
+            "Filippo Vicentini"
+          ],
+          "url": "https://arxiv.org/abs/2612.08449"
+        },
+        {
+          "id": "2612.11901",
+          "title": "Cascade of topological Mott phases in quasiperiodic Hubbard chains",
+          "authors": [
+            "Miguel Gonçalves",
+            "Pradip Kattel",
+            "Mariana Abreu",
+            "David A. Huse",
+            "Thierry Giamarchi",
+            "Sarang Gopalakrishnan",
+            "J. H. Pixley"
+          ],
+          "url": "https://arxiv.org/abs/2612.11901"
+        },
+        {
+          "id": "2612.16108",
+          "title": "Localized states in degenerate single- and many-body subspaces via constrained $\\ell_1$ minimization",
+          "authors": [
+            "Matheus de Sousa",
+            "Wei Ku"
+          ],
+          "url": "https://arxiv.org/abs/2612.16108"
+        },
+        {
+          "id": "2612.15673",
+          "title": "A semiclassical and geometric picture for the orbital susceptibility of interacting electrons from many-body theory",
+          "authors": [
+            "Mengxing Ye"
+          ],
+          "url": "https://arxiv.org/abs/2612.15673"
+        },
+        {
+          "id": "2612.17286",
+          "title": "Sampling Pauli-Propagated Operators with Neural Quantum States: Real-Time Correlations and Excitation Spectra of 2D Quantum Magnets",
+          "authors": [
+            "Arnab Bachhar",
+            "Tushar Kumar Jain",
+            "Raghav G. Jha",
+            "Alexander F. Kemper",
+            "Nicholas J. Mayhall"
+          ],
+          "url": "https://arxiv.org/abs/2612.17286"
+        },
+        {
+          "id": "2612.12593",
+          "title": "Transformer-based Autoregressive Solver for the Hubbard Model at Finite Temperatures",
+          "authors": [
+            "Hiranmay Das",
+            "Amal Medhi",
+            "Vijay B. Shenoy"
+          ],
+          "url": "https://arxiv.org/abs/2612.12593"
+        },
+        {
+          "id": "2612.09191",
+          "title": "Correlated electronic structure of K$_2$Cr$_3$As$_3$",
+          "authors": [
+            "Changming Yue",
+            "Francesco Petocchi",
+            "Shintaro Takayoshi",
+            "Thierry Giamarchi",
+            "Philipp Werner"
+          ],
+          "url": "https://arxiv.org/abs/2612.09191"
+        },
+        {
+          "id": "2612.10392",
+          "title": "Loop-Trace Estimators for Multipoint Space-Time Correlations in Quantum Monte Carlo",
+          "authors": [
+            "Jiarui Zhao"
+          ],
+          "url": "https://arxiv.org/abs/2612.10392"
+        },
+        {
+          "id": "2612.15446",
+          "title": "Classical algorithms for quantum many-body systems in equilibrium",
+          "authors": [
+            "Naixu Guo",
+            "Bin Cheng",
+            "Patrick Rebentrost",
+            "Feng Pan"
+          ],
+          "url": "https://arxiv.org/abs/2612.15446"
+        },
+        {
+          "id": "2612.13419",
+          "title": "Observation of lattice superfluidity in the 3D attractive fermionic Hubbard model",
+          "authors": [
+            "De-Zhi Zhu",
+            "Yan-Song Zhu",
+            "Yu-Feng Song",
+            "Yu-Xuan Wang",
+            "Hao-Nan Sun",
+            "Si-Yuan Chen",
+            "Chi Zhang",
+            "Dan-Jun Zhang",
+            "Bo-Xuan Wu",
+            "Zhi-Jie Fan",
+            "Yuan-Yao He",
+            "Qijin Chen",
+            "Youjin Deng",
+            "Xing-Can Yao",
+            "Yu-Ao Chen",
+            "Jian-Wei Pan"
+          ],
+          "url": "https://arxiv.org/abs/2612.13419"
+        },
+        {
+          "id": "2612.07870",
+          "title": "Holstein--Primakoff Dynamical Embedding for Finite-Temperature Response of Magnetic Quantum Materials",
+          "authors": [
+            "Ming Wen",
+            "Sohang Kundu"
+          ],
+          "url": "https://arxiv.org/abs/2612.07870"
+        },
+        {
+          "id": "2612.05679",
+          "title": "Neural Quantum States for Strongly Correlated Systems",
+          "authors": [
+            "Annabelle Bohrdt"
+          ],
+          "url": "https://arxiv.org/abs/2612.05679"
+        },
+        {
+          "id": "2612.16516",
+          "title": "Bose polarons in one-dimensional lattice systems: spectral functions and entanglement spectra",
+          "authors": [
+            "Selma Youcef Khodja",
+            "Ivan Amelio",
+            "Nathan Goldman",
+            "Laurens Vanderstraeten"
+          ],
+          "url": "https://arxiv.org/abs/2612.16516"
+        },
+        {
+          "id": "2612.06856",
+          "title": "Tensor network study of the thermal Hall effect in the kagome antiferromagnet",
+          "authors": [
+            "Yuma Nakanishi",
+            "Kota Ido",
+            "Satoshi Morita",
+            "Takahiro Misawa",
+            "Youhei Yamaji",
+            "Tsuyoshi Okubo"
+          ],
+          "url": "https://arxiv.org/abs/2612.06856"
+        },
+        {
+          "id": "2612.07600",
+          "title": "Yu-Shiba-Rusinov states in flat-band superconductors with tunable quantum geometry",
+          "authors": [
+            "Yong-Hao Gao",
+            "Xin Liu"
+          ],
+          "url": "https://arxiv.org/abs/2612.07600"
+        },
+        {
+          "id": "2612.06829",
+          "title": "Auxiliary-Field Quantum Monte Carlo with Correlated Variational Trial Wave Functions: Symmetry Projection, Benchmarks, and Analysis",
+          "authors": [
+            "Zixiang Lu",
+            "Zhuboyan Guo",
+            "Zhi-Yu Xiao",
+            "Shiwei Zhang"
+          ],
+          "url": "https://arxiv.org/abs/2612.06829"
+        }
+      ]
+    },
+    {
+      "id": "cavity",
+      "title": "cavity-QED 与光-物质相互作用",
+      "paper_count": 8,
+      "overview": "本周论文体现出腔-QED 与光-物质相互作用研究正从\"腔场如何改变物质\"走向\"如何精确刻画、并主动利用这种改变\"。理论方法层面，宏观 QED 工作（2612.10077）指出腔介导相互作用本质上是含时推迟、非共振的，静态图像仅在腔频远高于等离激元频率时成立，否则基态能与压缩率修正甚至变号，这对当前大量基于静态光子交换的有效模型提出了明确的适用性判据；矩阵乘积态模拟（2612.09299）则给出腔诱导跃迁重整化增强一维扩展 Hubbard 模型单重态配对的正面例证，两者恰好构成\"模型何时可信\"与\"模型有何新物理\"的对照。多体动力学方面，腔耦合里德堡阵列（2612.10039）揭示物质热化与光子统计非经典性可以解耦，光子数压缩无需内禀非线性；超辐射弛豫的 Mpemba 式加速（2612.11362）则把驱动时变曲线作为控制弛豫通道的资源，为介观原子阵列与 BEC 的稳态制备提供可操作方案。此外，近藤量子点反射相位的 Fabry-Pérot 干涉测量、非相对论磁体中的逆法拉第/逆科顿-穆顿效应，以及随机 PEPS 与量子双模型变形的工作，分别从相干输运探测、光致自旋-轨道响应和张量网络/拓扑码可计算性侧面拓展了光-物质与量子多体的交叉边界。",
+      "highlights": [
+        {
+          "id": "2612.10077",
+          "title": "Macroscopic QED for cavity-modified condensed matter: When does the static picture fail?",
+          "comment": "给出静态腔修饰图像失效的定量判据：腔频须远高于等离激元频率，否则基态能修正可变号。"
+        },
+        {
+          "id": "2612.10039",
+          "title": "Matter Thermalization Without Thermal Photon Statistics in a Cavity-Coupled Rydberg Atom Array",
+          "comment": "物质热化而腔场保持亚泊松压缩，热化与光子统计解耦，且无需光子非线性。"
+        },
+        {
+          "id": "2612.11362",
+          "title": "Mpemba-like acceleration of superradiant relaxation in cavity QED",
+          "comment": "以驱动斜坡调节与最慢 Liouvillian 模式的重叠，在慢弛豫区恢复快速超辐射制备。"
+        },
+        {
+          "id": "2612.09299",
+          "title": "Cavity-Induced Enhancement of Singlet Pairing in a One-Dimensional Extended Hubbard Model",
+          "comment": "MPS 计算显示腔诱导跃迁重整化增强单重态配对关联，随耦合与腔频单调增强。"
+        },
+        {
+          "id": "2612.11011",
+          "title": "Reflection phase of a Kondo quantum dot probed by Fabry-Pérot interferometry",
+          "comment": "近藤量子点反射相位非普适、受势垒不对称连续调控，未见过零温理论的跃变。"
+        }
+      ],
+      "trend": "本周动向是从\"验证腔修饰效应\"转向\"界定有效模型的适用边界，并把驱动与耗散设计成可控资源\"——宏观 QED 的推迟非共振修正与 Mpemba 式弛豫加速，一破一立，共同指向对光-物质耦合更严格的建模与更主动的调控。",
+      "references": [
+        {
+          "id": "2612.09299",
+          "title": "Cavity-Induced Enhancement of Singlet Pairing in a One-Dimensional Extended Hubbard Model",
+          "authors": [
+            "Haoyuan Shi",
+            "Henry Margasak",
+            "Juan José Mendoza-Arenas"
+          ],
+          "url": "https://arxiv.org/abs/2612.09299"
+        },
+        {
+          "id": "2612.11011",
+          "title": "Reflection phase of a Kondo quantum dot probed by Fabry-Pérot interferometry",
+          "authors": [
+            "D. Fossion",
+            "V. Champain",
+            "S. Mohapatra",
+            "A. Cavanna",
+            "U. Gennser",
+            "D. Mailly",
+            "B. Hackens",
+            "L. Jansen",
+            "X. Jehl",
+            "S. De Franceschi",
+            "B. Brun-Barrière",
+            "H. Sellier"
+          ],
+          "url": "https://arxiv.org/abs/2612.11011"
+        },
+        {
+          "id": "2612.14115",
+          "title": "Inverse Faraday and inverse Cotton-Mouton effects in nonrelativistic magnets: Spin and orbital responses with spin point group analysis",
+          "authors": [
+            "Kosuke Tazuke",
+            "Takahiro Morimoto",
+            "Koki Shinada"
+          ],
+          "url": "https://arxiv.org/abs/2612.14115"
+        },
+        {
+          "id": "2612.16862",
+          "title": "Bath-induced locality in random projected entangled pair states: classical simulability, sampling, and the sign problem",
+          "authors": [
+            "Song Cheng"
+          ],
+          "url": "https://arxiv.org/abs/2612.16862"
+        },
+        {
+          "id": "2612.10362",
+          "title": "Coherent and incoherent deformations of non-Abelian quantum doubles and fracton codes: spectral gaps, off-RK stability, and $n=1$ mixed-state transitions",
+          "authors": [
+            "Yuanda Xu"
+          ],
+          "url": "https://arxiv.org/abs/2612.10362"
+        },
+        {
+          "id": "2612.10077",
+          "title": "Macroscopic QED for cavity-modified condensed matter: When does the static picture fail?",
+          "authors": [
+            "Carlos J. Sánchez Martínez",
+            "Frieder Lindel",
+            "Francisco J. García-Vidal",
+            "Johannes Feist"
+          ],
+          "url": "https://arxiv.org/abs/2612.10077"
+        },
+        {
+          "id": "2612.10039",
+          "title": "Matter Thermalization Without Thermal Photon Statistics in a Cavity-Coupled Rydberg Atom Array",
+          "authors": [
+            "Xiaoen Han",
+            "Wang Huang",
+            "Rui Cao",
+            "Jianmin Yuan",
+            "Weibin Li",
+            "Yongqiang Li"
+          ],
+          "url": "https://arxiv.org/abs/2612.10039"
+        },
+        {
+          "id": "2612.11362",
+          "title": "Mpemba-like acceleration of superradiant relaxation in cavity QED",
+          "authors": [
+            "Maksym Prodius",
+            "Tanoy Kanti Konar",
+            "Jakub Zakrzewski"
+          ],
+          "url": "https://arxiv.org/abs/2612.11362"
+        }
+      ]
+    }
+  ]
+}
