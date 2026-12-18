@@ -1,0 +1,752 @@
+{
+  "date": "2026-12-18",
+  "topics": [
+    {
+      "id": "cuprate",
+      "title": "铜氧化物超导",
+      "paper_count": 17,
+      "overview": "本周铜氧化物超导方向呈现\"激发态调控—配对机制理论—关联序与赝隙\"三条主线。实验方面，时间分辨RIXS在La2-xSrxCuO4中观测到飞秒光激发瞬态增大电荷转移能标，与空穴掺杂的平衡效应相反 [1]；五层Bi2245的高分辨激光ARPES分辨出外层与最内层CuO2面约70 meV与100 meV的色散扭折，并给出OP-IP0散射通道受限的证据 [11]；无孪晶YBa2Cu3O6.4的极化中子衍射则将单轴轨道磁性序与电子向列性直接联系起来 [5]。理论方面，Hubbard/t-J模型的涌现共振双通道配对理论指出铜氧化物参数恰近共振点 [2]，四体耦合簇方案将赝隙与交织序统一于SO(6)破缺的单态四体关联 [4]，并有综述系统梳理了张-李单态的物理地位 [13]。方法上，声子依赖型神经反流神经量子态为Hubbard-Holstein模型中的空穴配对提供了新工具 [6]；对T-EELS次线性能损峰色散的局域极化率论证则要求非局域描述 [12]。此外，电子掺杂Pr1.85Ce0.15CuO4在17 GPa超导消失而8–11 GPa出现Tc穹顶 [7]，以及镍氧化物中关于体超导能隙、指数型输运与多层镍酸盐配对的对比研究，为两族超导体的共性与差异提供了参照 [14,15,17]。",
+      "highlights": [
+        {
+          "id": "2612.27740",
+          "title": "Light-induced manipulation of oxygen hybridization in cuprates",
+          "comment": "时间分辨RIXS首次给出飞秒光激发瞬态增大电荷转移能标，且与空穴掺杂效应反号，指向非平衡下氧杂化可调。"
+        },
+        {
+          "id": "2612.27230",
+          "title": "Pairing in models of high-$T_c$ superconductivity governed by an emergent resonance",
+          "comment": "延展配对与紧束缚配对渡越由两通道涌现共振支配，铜氧化物参数恰近共振点，为配对机制提供定量判据。"
+        },
+        {
+          "id": "2612.26084",
+          "title": "Uniaxial orbital magnetism in lightly doped superconducting cuprates",
+          "comment": "无孪晶YBCO单晶极化中子衍射见单轴轨道磁序，把环流序与电子向列性直接联系起来。"
+        },
+        {
+          "id": "2612.26138",
+          "title": "Layer-Selective Dispersion Kinks and Constraints on Interband Scattering in Five-Layer Bi2245",
+          "comment": "五层Bi2245逐层分辨出70/100 meV扭折与非节点能隙，揭示外层—最内层散射通道受限。"
+        },
+        {
+          "id": "2612.27487",
+          "title": "Unifying pseudogap physics and intertwined orders with tractable coupled-cluster states",
+          "comment": "以可精确求解的四体耦合簇态统一赝隙与交织序，SO(6)破缺为竞争序提供对称性框架。"
+        }
+      ],
+      "trend": "本周由\"静态能隙与序参数测量\"明显转向\"超快激发下的电荷转移能标调控、多通道配对共振与非局域/非平衡描述\"，同时神经量子态与耦合簇等可计算框架正加速进入强关联配对定量研究，铜氧化物与镍氧化物的对比诊断亦持续加深。",
+      "references": [
+        {
+          "id": "2612.27740",
+          "title": "Light-induced manipulation of oxygen hybridization in cuprates",
+          "authors": [
+            "A. Roll",
+            "L. Wang",
+            "X. Luo",
+            "S. F. R. TenHuisen",
+            "J. Hales",
+            "B. Zager",
+            "T. Kim",
+            "J. Sears",
+            "W. He",
+            "F. Glerean",
+            "X. He",
+            "Q. Li",
+            "R. M. Konik",
+            "T. C. Asmara",
+            "S. Parchenko",
+            "G. Merzoni",
+            "B. E. Van Kuiken",
+            "L. Mercadier",
+            "N. Gerasimova",
+            "R. Carley",
+            "Y. -P. Chang",
+            "G. Mercurio",
+            "J. Schlappa",
+            "A. Scherz",
+            "I. Božović",
+            "V. Bisogni",
+            "M. Mitrano",
+            "Y. Wang",
+            "M. P. M. Dean"
+          ],
+          "url": "https://arxiv.org/abs/2612.27740"
+        },
+        {
+          "id": "2612.27230",
+          "title": "Pairing in models of high-$T_c$ superconductivity governed by an emergent resonance",
+          "authors": [
+            "Tizian Blatz",
+            "Pit Bermes",
+            "Hannah Lange",
+            "Ulrich Schollwöck",
+            "Fabian Grusdt",
+            "Annabelle Bohrdt"
+          ],
+          "url": "https://arxiv.org/abs/2612.27230"
+        },
+        {
+          "id": "2612.29354",
+          "title": "Search for a gapped $\\mathbb{Z}_2$ spin liquid at the stripe-to-spiral transition of the triangular-lattice $J_1$-$J_2$ Heisenberg antiferromagnet",
+          "authors": [
+            "Philipp Schmoll",
+            "Jan Naumann",
+            "Roberto Losada",
+            "Jens Eisert",
+            "Yasir Iqbal"
+          ],
+          "url": "https://arxiv.org/abs/2612.29354"
+        },
+        {
+          "id": "2612.27487",
+          "title": "Unifying pseudogap physics and intertwined orders with tractable coupled-cluster states",
+          "authors": [
+            "Serge Florens",
+            "Izak Snyman"
+          ],
+          "url": "https://arxiv.org/abs/2612.27487"
+        },
+        {
+          "id": "2612.26084",
+          "title": "Uniaxial orbital magnetism in lightly doped superconducting cuprates",
+          "authors": [
+            "William Liège",
+            "Dalila Bounoua",
+            "Toshinao Loew",
+            "Fréderic Bourdarot",
+            "Stéphane Raymond",
+            "Arno Hiess",
+            "Paul Steffens",
+            "Yvan Sidis",
+            "Philippe Bourges"
+          ],
+          "url": "https://arxiv.org/abs/2612.26084"
+        },
+        {
+          "id": "2612.27158",
+          "title": "Simulating Electron-Phonon Coupled Systems with Neural Quantum States",
+          "authors": [
+            "Julian Blasek",
+            "Hannah Lange",
+            "Tizian Blatz",
+            "Annabelle Bohrdt"
+          ],
+          "url": "https://arxiv.org/abs/2612.27158"
+        },
+        {
+          "id": "2612.27873",
+          "title": "Anomalous disappearance of the superconductivity under high pressure in an electron-doped cuprate superconductor Pr$_{1.85}$Ce$_{0.15}$CuO$_4$",
+          "authors": [
+            "Hinako Murayama",
+            "Jean-Baptiste Morée",
+            "Chieko Terakura",
+            "Yukako Fujishiro",
+            "Yoshio Kaneko",
+            "Hajime Sagayama",
+            "Daisuke Okuyama",
+            "Satoshi Nakano",
+            "Masaki Gen",
+            "Taka-hisa Arima",
+            "Ryotaro Arita",
+            "Yoshinori Tokura"
+          ],
+          "url": "https://arxiv.org/abs/2612.27873"
+        },
+        {
+          "id": "2612.23143",
+          "title": "Delineating the intermediate phase in the J1-J2 triangular-lattice antiferromagnet with easy-plane anisotropy",
+          "authors": [
+            "Zachary Touma",
+            "Zhengbang Zhou",
+            "Yong Baek Kim"
+          ],
+          "url": "https://arxiv.org/abs/2612.23143"
+        },
+        {
+          "id": "2612.23302",
+          "title": "Pressure disentangles the magnetic crossover and 120-K transport anomaly in the bilayer nickelate La$_3$Ni$_2$O$_7$",
+          "authors": [
+            "Rustem Khasanov",
+            "Lauro B. Braz",
+            "Maksim S. Plekhanov",
+            "Izabela Biało",
+            "Vahid Sazgari",
+            "Igor Plokhikh",
+            "Thomas J. Hicken",
+            "Mario Baumgartner",
+            "Daniel D. Rivera",
+            "Luis G. G. V. Dias da Silva",
+            "Hubertus Luetkens",
+            "Dariusz J. Gawryluk",
+            "Zurab Guguchia",
+            "Ilya M. Eremin"
+          ],
+          "url": "https://arxiv.org/abs/2612.23302"
+        },
+        {
+          "id": "2612.25856",
+          "title": "Finite temperature phase diagram of the transverse-field $J_1$-$J_2$ Ising model on a triangular lattice",
+          "authors": [
+            "Shuntaro Otake",
+            "Chisa Hotta"
+          ],
+          "url": "https://arxiv.org/abs/2612.25856"
+        },
+        {
+          "id": "2612.26138",
+          "title": "Layer-Selective Dispersion Kinks and Constraints on Interband Scattering in Five-Layer Bi2245",
+          "authors": [
+            "Donghua Chen",
+            "Jumin Shi",
+            "Shichong Wang",
+            "Shaofeng Duan",
+            "Lingxiao Gu",
+            "Haoran Liu",
+            "Jiongyu Huang",
+            "Jianzhe Liu",
+            "Wenxuan Yang",
+            "Dong Qian",
+            "Lin Zhao",
+            "Wentao Zhang",
+            "Xingjiang Zhou"
+          ],
+          "url": "https://arxiv.org/abs/2612.26138"
+        },
+        {
+          "id": "2612.20636",
+          "title": "Local irreducible polarizability cannot explain cuprate subquadratic loss peak dispersion",
+          "authors": [
+            "Jian Xian Sim"
+          ],
+          "url": "https://arxiv.org/abs/2612.20636"
+        },
+        {
+          "id": "2612.21846",
+          "title": "The Zhang-Rice Singlet in Cuprates",
+          "authors": [
+            "Fu-Chun Zhang",
+            "Kun Jiang"
+          ],
+          "url": "https://arxiv.org/abs/2612.21846"
+        },
+        {
+          "id": "2612.25984",
+          "title": "La$_{5}$Ni$_{4}$O$_{10}$: a four-layer stack of infinite-layer nickelates",
+          "authors": [
+            "Yang Shen",
+            "Rong Mu",
+            "Guang-Ming Zhang",
+            "Gang Li"
+          ],
+          "url": "https://arxiv.org/abs/2612.25984"
+        },
+        {
+          "id": "2612.24050",
+          "title": "Structural and Magnetic Properties of the Quasi-Two-Dimensional Cu-Based Square-Lattice Compound (CsCl)$_2$Cu(VO$_3$)$_2$",
+          "authors": [
+            "Monika Jawale",
+            "C. Dhanasekhar",
+            "Prashanta K. Mukharjee",
+            "N. Büttgen",
+            "P. D. Babu",
+            "M. C. Rahn",
+            "Jörg Sichelschmidt",
+            "Kirill Vasin",
+            "Sagar Mahapatra",
+            "Nashra Pistawala",
+            "S. Erdmann",
+            "C. Ritter",
+            "Alex Louat",
+            "P. Gegenwart",
+            "H. D. Yang",
+            "István Kézsmárki",
+            "A. V. Mahajan"
+          ],
+          "url": "https://arxiv.org/abs/2612.24050"
+        },
+        {
+          "id": "2612.27090",
+          "title": "Bulk superconducting gap and pair-breaking excitation in bilayer nickelates",
+          "authors": [
+            "Abhi Suthar",
+            "Matías Bejas",
+            "Vignesh Sundaramurthy",
+            "Jiaxin Yan",
+            "Feiyu Li",
+            "Congcong Le",
+            "Andreas P. Schnyder",
+            "Xianxin Wu",
+            "Pascal Reiss",
+            "Junjie Zhang",
+            "Bernhard Keimer",
+            "Andrés Greco",
+            "Matthias Hepting"
+          ],
+          "url": "https://arxiv.org/abs/2612.27090"
+        },
+        {
+          "id": "2612.17972",
+          "title": "Universal Behavior of Transport Properties in Infinite-Layer Nickelates",
+          "authors": [
+            "Zeyu Kang",
+            "Yi-feng Yang"
+          ],
+          "url": "https://arxiv.org/abs/2612.17972"
+        }
+      ]
+    },
+    {
+      "id": "numerics",
+      "title": "强关联数值计算",
+      "paper_count": 29,
+      "overview": "本周强关联数值计算方向呈现明显的\"新方法驱动\"格局，张量网络与神经网络量子态的算法突破是主线。[3]提出Gutzwiller投影隐费米子行列式态，在J1-J2方格子与三角格子手征自旋液体上以更少参数取得优于Transformer的变分结果；[15]以跨时间步池化量子几何张量缓解采样噪声偏差，显著延长实时演化时间；[25]经切片CTM与full-update收缩跨多节点并行，把full-update iPEPS推至D=24，为kagome基态存在带隙Z2自旋液体的结论提供迄今最强数值证据。[9]用单一神经网络量子态确定三维电子气Wigner晶化临界点r_s*=100±2，终结长期分歧。[2]提出间隙基张量网络，无需解析延拓即可在热力学极限获得激发谱与实频结构因子；[17]的簇投影MPS树网络方案将全谱对角化标度大幅降低；[10]则把核物理的零温投影QMC迁移到低维凝聚态体系。另一方面，解析基准、系统比对与参数标定并行推进：[1]给出SU(N)Hubbard模型的精确O(U²) N依赖并揭示TPSC偏差，[7]量化试验态质量对QC-AFQMC成本的削减，[16]为线(in)横场Ising的CT-QMC补充团簇更新算法；[12][13][18][22][23]等以QMC刻画量子液滴杂质、Kane-Mele-Holstein电荷序、Lieb晶格平带超导Tc、反向磁通复合费米子态等新现象。",
+      "highlights": [
+        {
+          "id": "2612.24942",
+          "title": "The Kagome Heisenberg Antiferromagnet May Be a Gapped Spin Liquid: Evidence from Memory-Efficient Parallelized Tensor-Network Calculations",
+          "comment": "切片CTM并行把full-update iPEPS推至D=24，为kagome带隙Z2自旋液体给出迄今最强数值证据。"
+        },
+        {
+          "id": "2612.26837",
+          "title": "Wigner crystallization of the three-dimensional electron gas from neural quantum states",
+          "comment": "单一神经量子态求解三维电子气并定出r_s*=100±2，配合DMC验证，解决长期分歧。"
+        },
+        {
+          "id": "2612.23539",
+          "title": "Accurate and scalable simulation of quantum many-body dynamics by pooling across time",
+          "comment": "跨时间步池化量子几何张量以校正滞后偏差，显著延长NQS实时演化可及时间。"
+        },
+        {
+          "id": "2612.22328",
+          "title": "Transfer-Matrix Calculus for the One-Dimensional Many-Body Schrödinger Equation in the Continuum",
+          "comment": "间隙基iMPS结合转移矩阵拉普拉斯变换，无解析延拓直接给出热力学极限激发谱与实频结构因子。"
+        },
+        {
+          "id": "2612.26948",
+          "title": "Gutzwiller Projected Fermionic Neural Quantum States for Quantum Spin Liquid candidates",
+          "comment": "Gutzwiller投影隐费米子态以半数参数超越Transformer，并刻画三角格手征自旋液体的半子统计。"
+        }
+      ],
+      "trend": "张量网络与神经网络量子态正从\"能否算\"转向\"如何高精度、可扩展地直接获取谱与动力学量\"，并同步以更严苛的解析基准与系统对照（如TPSC、DMFT、离散时间CT-QMC）接受检验，数值证据的规模上限本周被连续刷新。",
+      "references": [
+        {
+          "id": "2612.23543",
+          "title": "Exact $O(U^2)$ N-dependence of the square-lattice SU(N) Hubbard model at fixed per-flavour density",
+          "authors": [
+            "Jung-Shen Kao"
+          ],
+          "url": "https://arxiv.org/abs/2612.23543"
+        },
+        {
+          "id": "2612.22328",
+          "title": "Transfer-Matrix Calculus for the One-Dimensional Many-Body Schrödinger Equation in the Continuum",
+          "authors": [
+            "Qi Yang",
+            "Philippe Corboz"
+          ],
+          "url": "https://arxiv.org/abs/2612.22328"
+        },
+        {
+          "id": "2612.26948",
+          "title": "Gutzwiller Projected Fermionic Neural Quantum States for Quantum Spin Liquid candidates",
+          "authors": [
+            "Fabian Döschl",
+            "Francesco Conoscenti",
+            "Hannah Lange",
+            "Juan Carrasquilla",
+            "Ashvin Vishwanath",
+            "Clemens Kuhlenkamp",
+            "Annabelle Bohrdt"
+          ],
+          "url": "https://arxiv.org/abs/2612.26948"
+        },
+        {
+          "id": "2612.27373",
+          "title": "Criticality and magnetic excitations in the three-dimensional cubic-block Heisenberg model",
+          "authors": [
+            "Lijia Zheng",
+            "Han-Qing Wu",
+            "Dao-Xin Yao"
+          ],
+          "url": "https://arxiv.org/abs/2612.27373"
+        },
+        {
+          "id": "2612.28161",
+          "title": "Exchange couplings of honeycomb Kitaev candidates from first principles: the role of the bridge angle",
+          "authors": [
+            "Nicolas Tancogne-Dejean",
+            "Paulo R. Pires",
+            "Miguel A. L. Marques",
+            "Silvana Botti"
+          ],
+          "url": "https://arxiv.org/abs/2612.28161"
+        },
+        {
+          "id": "2612.27487",
+          "title": "Unifying pseudogap physics and intertwined orders with tractable coupled-cluster states",
+          "authors": [
+            "Serge Florens",
+            "Izak Snyman"
+          ],
+          "url": "https://arxiv.org/abs/2612.27487"
+        },
+        {
+          "id": "2612.29365",
+          "title": "Toward scalable quantum-classical auxiliary-field quantum Monte Carlo: The role of trial state quality",
+          "authors": [
+            "Yu-Ping Lin",
+            "Joshua J. Goings",
+            "Evgeny Epifanovsky",
+            "Martin Roetteler",
+            "Luning Zhao",
+            "Arseny Kovyrshin",
+            "Lars Tornberg",
+            "Anders Broo"
+          ],
+          "url": "https://arxiv.org/abs/2612.29365"
+        },
+        {
+          "id": "2612.27158",
+          "title": "Simulating Electron-Phonon Coupled Systems with Neural Quantum States",
+          "authors": [
+            "Julian Blasek",
+            "Hannah Lange",
+            "Tizian Blatz",
+            "Annabelle Bohrdt"
+          ],
+          "url": "https://arxiv.org/abs/2612.27158"
+        },
+        {
+          "id": "2612.26837",
+          "title": "Wigner crystallization of the three-dimensional electron gas from neural quantum states",
+          "authors": [
+            "Gabriel Pescia",
+            "Sam Azadi",
+            "Max Geier",
+            "Timothy Zaklama",
+            "Yu-Sheng Li",
+            "Liang Fu"
+          ],
+          "url": "https://arxiv.org/abs/2612.26837"
+        },
+        {
+          "id": "2612.28553",
+          "title": "Precision Projection Quantum Monte Carlo for Finite Molecules and Low-Dimensional Materials",
+          "authors": [
+            "Fabian Hildenbrand",
+            "Thomas C. Luu",
+            "Ulf-G. Meißner"
+          ],
+          "url": "https://arxiv.org/abs/2612.28553"
+        },
+        {
+          "id": "2612.26128",
+          "title": "Tripartite junction law for the boundary dimension of PEPS",
+          "authors": [
+            "Kang Wang",
+            "Zhehao Dai"
+          ],
+          "url": "https://arxiv.org/abs/2612.26128"
+        },
+        {
+          "id": "2612.28742",
+          "title": "Impurities in squeezed heteronuclear K-Rb quantum droplets",
+          "authors": [
+            "Ivan Poparić",
+            "Petar Stipanović",
+            "Jordi Boronat",
+            "Leandra Vranješ Markić"
+          ],
+          "url": "https://arxiv.org/abs/2612.28742"
+        },
+        {
+          "id": "2612.22126",
+          "title": "Spin-orbit coupling and phonon-driven charge order in the Kane-Mele-Holstein model",
+          "authors": [
+            "Hongxing Liu",
+            "Tianxing Ma"
+          ],
+          "url": "https://arxiv.org/abs/2612.22126"
+        },
+        {
+          "id": "2612.23143",
+          "title": "Delineating the intermediate phase in the J1-J2 triangular-lattice antiferromagnet with easy-plane anisotropy",
+          "authors": [
+            "Zachary Touma",
+            "Zhengbang Zhou",
+            "Yong Baek Kim"
+          ],
+          "url": "https://arxiv.org/abs/2612.23143"
+        },
+        {
+          "id": "2612.23539",
+          "title": "Accurate and scalable simulation of quantum many-body dynamics by pooling across time",
+          "authors": [
+            "Yi-Ran Xue",
+            "Chenan Wei",
+            "Yuxuan Zhang",
+            "Baigeng Wang",
+            "Rui Wang"
+          ],
+          "url": "https://arxiv.org/abs/2612.23539"
+        },
+        {
+          "id": "2612.19904",
+          "title": "Continuous-time quantum Monte Carlo method for the transverse-field Ising model: algorithmic developments and benchmarks",
+          "authors": [
+            "Chun-Yang Wang",
+            "Qian Sun",
+            "Yuan-Yao He"
+          ],
+          "url": "https://arxiv.org/abs/2612.19904"
+        },
+        {
+          "id": "2612.19526",
+          "title": "Full diagonalization scheme for correlated quantum systems based on cluster-projected matrix product state with tree network",
+          "authors": [
+            "Hidehiro Saito",
+            "Chisa Hotta"
+          ],
+          "url": "https://arxiv.org/abs/2612.19526"
+        },
+        {
+          "id": "2612.21652",
+          "title": "Quantum Monte Carlo calculation of critical temperature of flat-band superconductivity in the Lieb-lattice Hubbard model",
+          "authors": [
+            "Jicheol Kim",
+            "Dong-Hee Kim"
+          ],
+          "url": "https://arxiv.org/abs/2612.21652"
+        },
+        {
+          "id": "2612.19638",
+          "title": "Microscopic mechanism for itinerant altermagnetism",
+          "authors": [
+            "Qiong Qin",
+            "Congjun Wu"
+          ],
+          "url": "https://arxiv.org/abs/2612.19638"
+        },
+        {
+          "id": "2612.19248",
+          "title": "Tensor Network Methods for Excited States: From Vibrations to Electrons",
+          "authors": [
+            "Brieuc Le Dé",
+            "Julian Stetzler",
+            "Madhumita Rano",
+            "Henrik R. Larsson"
+          ],
+          "url": "https://arxiv.org/abs/2612.19248"
+        },
+        {
+          "id": "2612.20540",
+          "title": "Composite fermion theory of quantum-geometry-driven fractional quantization and transition beyond Landau-level paradigm",
+          "authors": [
+            "Hao Jin",
+            "Wang Yao"
+          ],
+          "url": "https://arxiv.org/abs/2612.20540"
+        },
+        {
+          "id": "2612.21263",
+          "title": "Fractional Hall drag and counterpropagating edge modes in reverse-flux composite fermion states of lattice bosons",
+          "authors": [
+            "Tian-Sheng Zeng"
+          ],
+          "url": "https://arxiv.org/abs/2612.21263"
+        },
+        {
+          "id": "2612.25856",
+          "title": "Finite temperature phase diagram of the transverse-field $J_1$-$J_2$ Ising model on a triangular lattice",
+          "authors": [
+            "Shuntaro Otake",
+            "Chisa Hotta"
+          ],
+          "url": "https://arxiv.org/abs/2612.25856"
+        },
+        {
+          "id": "2612.21881",
+          "title": "Frequency as a Selective Switch: Distinct Pathways to Metallization and Localization in a Half-Filled Photo-Driven Peierls-Hubbard Model",
+          "authors": [
+            "Ying Li",
+            "Zhenyu Cheng",
+            "Hao Yue",
+            "Xiang Hu",
+            "Hantao Lu",
+            "Zhongbing Huang",
+            "Liang Du"
+          ],
+          "url": "https://arxiv.org/abs/2612.21881"
+        },
+        {
+          "id": "2612.24942",
+          "title": "The Kagome Heisenberg Antiferromagnet May Be a Gapped Spin Liquid: Evidence from Memory-Efficient Parallelized Tensor-Network Calculations",
+          "authors": [
+            "Arpit Arora",
+            "Paavai Pari",
+            "Addison D. S. Richards",
+            "Paul Springer",
+            "Daniel Lowell",
+            "Prineha Narang",
+            "Brucek Khailany",
+            "Taylor L. Patti"
+          ],
+          "url": "https://arxiv.org/abs/2612.24942"
+        },
+        {
+          "id": "2612.19441",
+          "title": "Interplay of moiré confinement and quantum geometry in paired Wigner crystals",
+          "authors": [
+            "Yufei Shen",
+            "Evan Sheldon",
+            "Dmitry Zverevich",
+            "Alex Levchenko",
+            "Ilya Esterlis"
+          ],
+          "url": "https://arxiv.org/abs/2612.19441"
+        },
+        {
+          "id": "2612.24015",
+          "title": "Steady state of bias-driven correlated altermagnets",
+          "authors": [
+            "Sebastian Alois Fuchs",
+            "Enrico Arrigoni",
+            "Tommaso Maria Mazzocchi"
+          ],
+          "url": "https://arxiv.org/abs/2612.24015"
+        },
+        {
+          "id": "2612.18673",
+          "title": "Anyon-induced magnetic order: magnetization plateau transitions from chiral spin liquids",
+          "authors": [
+            "Mao Koike",
+            "T. Senthil",
+            "Leyna Shackleton"
+          ],
+          "url": "https://arxiv.org/abs/2612.18673"
+        },
+        {
+          "id": "2612.17767",
+          "title": "Electron-Phonon-Driven Orbital Magnetism on Haldane Models",
+          "authors": [
+            "Sebastião dos A. Sousa-Júnior",
+            "Rubem Mondaini",
+            "Thereza Paiva",
+            "Tatiana G. Rappoport",
+            "Tarik P. Cysne"
+          ],
+          "url": "https://arxiv.org/abs/2612.17767"
+        }
+      ]
+    },
+    {
+      "id": "cavity",
+      "title": "cavity-QED 与光-物质相互作用",
+      "paper_count": 5,
+      "overview": "本周本方向的五篇工作可归为三条线索。其一是强关联材料中的光-物质调控：[2612.27740] 用时间分辨共振非弹性X射线散射对La2-xSrxCuO4的氧K边进行测量，发现飞秒光激发使电荷转移能标瞬态增大、方向与平衡空穴掺杂相反，且随掺杂增强，为光控铜氧化物相图提供了可靠的谱学证据。其二是腔量子电动力学（QED）的景观与测量学：[2612.29433] 对15个腔介导自旋玻璃体系做实时无损成像，直接追踪超度规层级随时间的涌现；[2612.28549] 则以贝叶斯推断和无监督聚类给出腔辅助非破坏性原子数读取的采样预算下界。其三是理论框架的拓展：[2612.27487] 以自旋单态四体（quartet）关联统一解释赝隙与交织序，并借助耦合簇波函数与无穷维腔构造求得精确解。此外，[2612.24205] 提出宽面VCSEL中的自组织横模可类比为\"光子超固体\"，将腔系统与非线性波物理相联系。",
+      "highlights": [
+        {
+          "id": "2612.29433",
+          "title": "Imaging spin-glass formation one flip at a time",
+          "comment": "15个腔介导自旋玻璃的实时无损成像，首次直接记录超度规层级在单自旋翻转层面逐副本涌现的动力学图像。"
+        },
+        {
+          "id": "2612.27740",
+          "title": "Light-induced manipulation of oxygen hybridization in cuprates",
+          "comment": "trRIXS氧K边直测La2-xSrxCuO4电荷转移能标的飞秒瞬态增大，与空穴掺杂效应反向，掺杂越强越显著。"
+        },
+        {
+          "id": "2612.28549",
+          "title": "Minimizing the sampling budget for cavity-assisted nondestructive atom-number readout using Bayesian inference and unsupervised clustering",
+          "comment": "用贝叶斯估计与K-means量化腔辅助原子数读取的最少随机失谐采样数，N=0,1,2仅数点即达95%精度。"
+        },
+        {
+          "id": "2612.27487",
+          "title": "Unifying pseudogap physics and intertwined orders with tractable coupled-cluster states",
+          "comment": "以可解耦合簇波函数与无穷维腔构造，将赝隙与SO(6)对称性破缺的交织序统一归源于自旋单态四体关联。"
+        }
+      ],
+      "trend": "本周腔QED正从\"稳态谱学\"转向\"逐事件、逐副本的时间分辨成像与最小化测量预算\"，同时理论侧借助无穷维腔与耦合簇可解波函数，把光-物质耦合作为求解强关联多体问题的构造性工具。",
+      "references": [
+        {
+          "id": "2612.27740",
+          "title": "Light-induced manipulation of oxygen hybridization in cuprates",
+          "authors": [
+            "A. Roll",
+            "L. Wang",
+            "X. Luo",
+            "S. F. R. TenHuisen",
+            "J. Hales",
+            "B. Zager",
+            "T. Kim",
+            "J. Sears",
+            "W. He",
+            "F. Glerean",
+            "X. He",
+            "Q. Li",
+            "R. M. Konik",
+            "T. C. Asmara",
+            "S. Parchenko",
+            "G. Merzoni",
+            "B. E. Van Kuiken",
+            "L. Mercadier",
+            "N. Gerasimova",
+            "R. Carley",
+            "Y. -P. Chang",
+            "G. Mercurio",
+            "J. Schlappa",
+            "A. Scherz",
+            "I. Božović",
+            "V. Bisogni",
+            "M. Mitrano",
+            "Y. Wang",
+            "M. P. M. Dean"
+          ],
+          "url": "https://arxiv.org/abs/2612.27740"
+        },
+        {
+          "id": "2612.24205",
+          "title": "Laser light supersolids",
+          "authors": [
+            "Thorsten Ackemann"
+          ],
+          "url": "https://arxiv.org/abs/2612.24205"
+        },
+        {
+          "id": "2612.29433",
+          "title": "Imaging spin-glass formation one flip at a time",
+          "authors": [
+            "David Atri Schuller",
+            "Giulia Z. Socolof",
+            "Deven P. Bowman",
+            "Rin Kuroda",
+            "Surya Ganguli",
+            "Sarang Gopalakrishnan",
+            "Jonathan Keeling",
+            "Brendan P. Marsh",
+            "Benjamin L. Lev"
+          ],
+          "url": "https://arxiv.org/abs/2612.29433"
+        },
+        {
+          "id": "2612.27487",
+          "title": "Unifying pseudogap physics and intertwined orders with tractable coupled-cluster states",
+          "authors": [
+            "Serge Florens",
+            "Izak Snyman"
+          ],
+          "url": "https://arxiv.org/abs/2612.27487"
+        },
+        {
+          "id": "2612.28549",
+          "title": "Minimizing the sampling budget for cavity-assisted nondestructive atom-number readout using Bayesian inference and unsupervised clustering",
+          "authors": [
+            "Xiao-Xiao Song",
+            "Jian-Song Pan",
+            "Yonggang Yan"
+          ],
+          "url": "https://arxiv.org/abs/2612.28549"
+        }
+      ]
+    }
+  ]
+}
